@@ -93,6 +93,15 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Pretendard','Segoe UI',sans-s
 .wn-why b{color:#854F0B;margin-right:6px}
 .wn-wait{color:#9a7a4a;font-size:12px}
 .wn-more{width:100%;margin-top:4px;padding:10px;border:1px solid #e8e8e8;border-radius:9px;background:#fff;font-size:13px;cursor:pointer;color:#6b6b6b}
+
+/* 클리닉·재시험 이력 */
+.hist-row{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:10px 0;border-top:1px solid var(--border);font-size:14px}
+.hist-row:first-of-type{border-top:none;padding-top:0}
+.hist-k{color:var(--text-sub);font-weight:600;white-space:nowrap}
+.hist-v{text-align:right;line-height:1.5}
+.hist-v small{display:block;color:var(--text-hint);font-size:12px}
+.hist-tag{display:inline-block;font-size:12px;font-weight:700;padding:3px 9px;border-radius:20px;background:var(--green-light);color:var(--green)}
+.hist-tag.wait{background:var(--amber-light);color:var(--amber)}
 </style>
 </head>
 <body>
@@ -176,6 +185,7 @@ function doSearch(){
       if(!res.success){ showErr(res.error || '조회 실패'); return; }
       if(!res.reports.length){ showErr('해당 회원번호의 성적이 아직 없습니다.'); return; }
       allReports = res.reports;
+      loadClinicHistory(code);
       wnCode = code;
       currentIdx = 0;
       showReport();
@@ -234,6 +244,7 @@ function renderReport(){
       <div class="card-title">✏️ 유형별 성취도</div>
       ${renderBars(r.typeScores, true)}
     </div>
+    ${renderClinic(r.testId)}
     <div class="comment-card">
       <div class="comment-title">💬 코멘트 </div>
       <div class="comment-text">${(r.aiComment && r.aiComment !== '__PENDING__') ? r.aiComment : 'AI 코멘트를 생성하고 있습니다. 잠시 후 다시 확인해주세요.'}</div>
@@ -256,6 +267,38 @@ function renderBars(scores, isType){
       <div class="bar-track"><div class="bar-fill ${cls}" style="width:${pct}%"></div></div>
     </div>`;
   }).join('');
+}
+
+// ── 클리닉·재시험 이력 ──
+let clinicHist = {};
+function loadClinicHistory(code){
+  clinicHist = {};
+  api('getClinicHistory', code).then(function(res){
+    if(!res || !res.success) return;
+    clinicHist = res.history || {};
+    if(!document.getElementById('screen-report').classList.contains('hidden')) renderReport();
+  }).catch(function(e){ console.warn('[clinic] 이력 불러오기 실패', e && e.message); });
+}
+function renderClinic(testId){
+  const h = clinicHist[String(testId).trim()];
+  if(!h) return '';
+  let rows = '';
+  if(h.clinic){
+    const c = h.clinic;
+    rows += c.status === 'DONE'
+      ? '<div class="hist-row"><span class="hist-k">클리닉</span><span class="hist-v"><span class="hist-tag">수료</span>'
+        + '<small>' + c.completedAt + ' · ' + c.rounds + '회차 만에 완료 (' + c.totalItems + '문제)</small></span></div>'
+      : '<div class="hist-row"><span class="hist-k">클리닉</span><span class="hist-v"><span class="hist-tag wait">진행 중</span>'
+        + '<small>남은 문제 ' + c.remaining + '개</small></span></div>';
+  }
+  if(h.retest){
+    const t = h.retest;
+    rows += '<div class="hist-row"><span class="hist-k">재시험</span><span class="hist-v"><b>' + t.pct + '점</b> (' + t.score + ' / ' + t.possible + '점)'
+      + '<small>' + t.submittedAt + '</small></span></div>';
+  } else if(h.clinic && h.clinic.status === 'DONE'){
+    rows += '<div class="hist-row"><span class="hist-k">재시험</span><span class="hist-v"><span class="hist-tag wait">응시 전</span></span></div>';
+  }
+  return '<div class="card"><div class="card-title">🩺 클리닉 · 재시험</div>' + rows + '</div>';
 }
 
 function switchTest(i){ currentIdx = i; renderReport(); }

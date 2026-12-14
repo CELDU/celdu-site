@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>CELDU 클리닉</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --green:#0F6E56;--green-light:#E1F5EE;--green-mid:#1D9E75;
+  --amber:#854F0B;--amber-light:#FAEEDA;
+  --blue:#1B5E8C;--blue-light:#E3F0F9;
+  --red:#A32D2D;--red-light:#FCEBEB;
+  --border:#e8e8e8;--bg:#f7f7f5;--white:#fff;
+  --text:#1a1a1a;--text-sub:#6b6b6b;--text-hint:#aaa;
+  --r:14px;--r-sm:9px;--shadow:0 1px 3px rgba(0,0,0,0.08);
+}
+body{font-family:-apple-system,BlinkMacSystemFont,'Pretendard','Segoe UI',sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
+.header{background:var(--white);border-bottom:1px solid var(--border);padding:0 16px;position:sticky;top:0;z-index:20;box-shadow:var(--shadow)}
+.header-inner{max-width:640px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;height:52px}
+.logo{font-size:17px;font-weight:800;color:var(--green);letter-spacing:-0.5px}
+.badge{font-size:12px;background:var(--green-light);color:var(--green);padding:4px 10px;border-radius:20px;font-weight:600}
+.container{max-width:640px;margin:0 auto;padding:16px}
+.back-btn{font-size:13px;color:var(--text-sub);background:none;border:none;cursor:pointer;padding:4px}
+
+.search-wrap{display:flex;flex-direction:column;align-items:center;padding:40px 0 24px;text-align:center}
+.search-icon{width:64px;height:64px;background:var(--green-light);border-radius:20px;display:flex;align-items:center;justify-content:center;font-size:28px;margin-bottom:16px}
+.search-title{font-size:22px;font-weight:800;margin-bottom:6px}
+.search-sub{font-size:14px;color:var(--text-sub);line-height:1.6;margin-bottom:24px}
+.field-label{font-size:13px;color:var(--text-sub);margin-bottom:7px;display:block;font-weight:500;text-align:left;width:100%}
+.code-input{width:100%;padding:14px 16px;border:1.5px solid var(--border);border-radius:var(--r-sm);font-size:17px;font-weight:600;letter-spacing:2px;background:var(--white);text-transform:uppercase;margin-bottom:4px}
+.code-input:focus{outline:none;border-color:var(--green-mid)}
+.code-hint{font-size:12px;color:var(--text-hint);margin-bottom:16px;text-align:left;width:100%}
+.err-text{font-size:13px;color:var(--red);margin-bottom:8px;display:none;text-align:left;width:100%}
+
+.btn{width:100%;padding:14px;border:none;border-radius:var(--r-sm);font-size:15px;font-weight:700;cursor:pointer;background:var(--green);color:white;transition:opacity 0.15s}
+.btn:hover{opacity:0.92}
+.btn:disabled{opacity:0.4;cursor:not-allowed}
+.btn.ghost{background:var(--white);color:var(--text);border:1.5px solid var(--border)}
+.btn.sm{width:auto;padding:9px 14px;font-size:13px}
+.btn-row{display:flex;gap:8px;margin-top:14px}
+.btn-row .btn{flex:1}
+
+.card{background:var(--white);border:1px solid var(--border);border-radius:var(--r);padding:18px;margin-bottom:12px;box-shadow:var(--shadow)}
+.hello{font-size:20px;font-weight:800;margin-bottom:4px}
+.hello-sub{font-size:13px;color:var(--text-sub);margin-bottom:16px;line-height:1.6}
+
+.test-row{display:flex;flex-direction:column;gap:10px}
+.test-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.test-name{font-size:15px;font-weight:700;word-break:keep-all}
+.test-date{font-size:12px;color:var(--text-hint);margin-top:3px}
+.test-score{font-size:20px;font-weight:800;white-space:nowrap}
+.test-score.low{color:var(--red)}
+.test-score small{font-size:12px;color:var(--text-sub);font-weight:600;margin-left:2px}
+.chip{display:inline-block;font-size:12px;font-weight:600;padding:4px 10px;border-radius:20px}
+.chip.ok{background:var(--green-light);color:var(--green)}
+.chip.warn{background:var(--amber-light);color:var(--amber)}
+.chip.red{background:var(--red-light);color:var(--red)}
+.chip.gray{background:#f0f0f0;color:var(--text-sub)}
+.chip.blue{background:var(--blue-light);color:var(--blue)}
+.test-meta{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+
+/* 문제 풀이 */
+.progress{display:flex;justify-content:space-between;font-size:13px;color:var(--text-sub);margin-bottom:8px}
+.progress-track{height:6px;background:#eee;border-radius:3px;overflow:hidden;margin-bottom:14px}
+.progress-fill{height:100%;background:var(--green-mid);transition:width 0.2s}
+.q-note{font-size:12px;color:var(--text-sub);background:var(--bg);border-radius:var(--r-sm);padding:8px 12px;margin-bottom:12px;line-height:1.5}
+.q-inst{font-size:13px;font-weight:700;color:var(--green);margin-bottom:10px}
+.q-prompt{font-size:16px;font-weight:600;line-height:1.6;margin-bottom:12px;white-space:pre-line}
+.q-given-label{font-size:12px;color:var(--text-sub);margin-bottom:6px;font-weight:600}
+.q-rule{font-size:13px;color:var(--amber);margin-bottom:8px;line-height:1.5}
+.q-given{background:var(--bg);border:1px solid var(--border);border-radius:var(--r-sm);padding:12px 14px;font-size:15px;line-height:1.6;margin-bottom:14px;white-space:pre-line}
+.words{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.word{padding:8px 12px;border:1.5px solid var(--border);border-radius:var(--r-sm);background:var(--white);font-size:15px;cursor:pointer;user-select:none}
+.word.used{opacity:0.35}
+.word.punct{font-weight:800;min-width:42px;text-align:center;background:var(--bg)}
+.ans{width:100%;min-height:84px;padding:12px 14px;border:1.5px solid var(--border);border-radius:var(--r-sm);font-size:16px;line-height:1.5;font-family:inherit;resize:vertical}
+.ans:focus{outline:none;border-color:var(--green-mid)}
+.ans-tools{display:flex;justify-content:flex-end;gap:8px;margin-top:6px}
+.link-btn{font-size:12px;color:var(--text-sub);background:none;border:none;cursor:pointer;text-decoration:underline}
+.dots{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px;justify-content:center}
+.dot{width:26px;height:26px;border-radius:50%;border:1.5px solid var(--border);font-size:11px;display:flex;align-items:center;justify-content:center;cursor:pointer;background:var(--white);color:var(--text-sub)}
+.dot.filled{background:var(--green-light);border-color:var(--green-mid);color:var(--green)}
+.dot.cur{border-color:var(--green);border-width:2.5px;font-weight:700}
+
+/* 결과 */
+.sum{display:flex;gap:10px;margin-bottom:12px}
+.sum-box{flex:1;background:var(--white);border:1px solid var(--border);border-radius:var(--r);padding:14px;text-align:center}
+.sum-num{font-size:26px;font-weight:800}
+.sum-lbl{font-size:12px;color:var(--text-sub);margin-top:2px}
+.res{border-left:4px solid var(--green-mid)}
+.res.x{border-left-color:var(--red)}
+.res-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.res-no{font-size:13px;font-weight:700;color:var(--text-sub)}
+.res-line{font-size:14px;line-height:1.6;margin-top:6px}
+.res-line b{display:inline-block;min-width:52px;color:var(--text-sub);font-weight:600;font-size:12px}
+.res-mine.x{color:var(--red);text-decoration:line-through;text-decoration-color:rgba(163,45,45,0.4)}
+.res-answer{color:var(--green);font-weight:700}
+.res-exp{background:var(--blue-light);color:#123e5c;border-radius:var(--r-sm);padding:10px 12px;font-size:13px;line-height:1.6;margin-top:10px;white-space:pre-line}
+
+/* 수료 */
+.done-wrap{text-align:center;padding:40px 8px 24px}
+.done-icon{width:80px;height:80px;border-radius:24px;background:var(--green-light);display:flex;align-items:center;justify-content:center;font-size:40px;margin:0 auto 18px}
+.done-title{font-size:22px;font-weight:800;margin-bottom:10px;line-height:1.4}
+.done-text{font-size:15px;color:var(--text-sub);line-height:1.7}
+
+.muted{text-align:center;color:var(--text-hint);font-size:14px;padding:30px 16px}
+.spinner-lg{width:32px;height:32px;border:3px solid #eee;border-top-color:var(--green);border-radius:50%;animation:spin 0.8s linear infinite;margin:60px auto}
+@keyframes spin{to{transform:rotate(360deg)}}
+.spinner{width:16px;height:16px;border:2.5px solid rgba(255,255,255,0.4);border-top-color:white;border-radius:50%;animation:spin 0.7s linear infinite;display:inline-block;vertical-align:-3px;margin-right:6px}
+.hidden{display:none!important}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-inner">
+    <div class="logo">CELDU</div>
+    <div id="hdr-right"><span class="badge">클리닉</span></div>
+  </div>
+</div>
+
+<div class="container" id="app"></div>
+
+<script>
+const S = {
+  mc: '', name: '', threshold: 85, tests: [], commonNote: '',
+  testId: '', round: 1, totalItems: 0, items: [], answers: {}, idx: 0,
+};
+
+function esc(s){
+  return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+function app(html){ document.getElementById('app').innerHTML = html; window.scrollTo(0,0); }
+function hdr(html){ document.getElementById('hdr-right').innerHTML = html || '<span class="badge">클리닉</span>'; }
+function loading(){ app('<div class="spinner-lg"></div>'); }
+// celdu.net/test/clinic : 구글 계정 없이(13세 미만 Family Link 포함) 클리닉을 푸는 페이지.
+// 원본은 Apps Script의 clinic 화면. 서버 함수는 doPost(허용 목록)로 호출한다.
+// 원본 clinic.html을 고치면 이 페이지도 같이 고쳐야 함 (자동 동기화 아님)
+const API_URL = 'https://script.google.com/macros/s/AKfycbw4Qj_GZvSlLHI7p94RuLY_EAiPPkvkVT9Q3hbDC_rCi0BZpKslueIw5n8_Qjt4rljQuA/exec';
+// 조회·시작은 실패하면 3번까지 다시 시도. 채점(clinicSubmit)은 중복 채점을 막기 위해 다시 시도하지 않음
+const NO_RETRY = { clinicSubmit: true };
+async function api(fn, args){
+  const tries = NO_RETRY[fn] ? 1 : 3;
+  let lastErr;
+  for(let attempt=0; attempt<tries; attempt++){
+    try{
+      const r = await fetch(API_URL, {
+        method:'POST',
+        headers:{'Content-Type':'text/plain;charset=utf-8'},
+        body: JSON.stringify({ fn, args }),
+        credentials:'omit', redirect:'follow',
+      });
+      const j = await r.json();
+      if(!j.ok) throw new Error(j.error || '서버 오류');
+      return j.result;
+    }catch(e){ lastErr = e; console.warn('[api] '+fn+' 실패', e && e.message); if(attempt < tries-1) await new Promise(r=>setTimeout(r,1000*(attempt+1))); }
+  }
+  throw lastErr;
+}
+function call(fn, args, ok, fail){
+  api(fn, args).then(res => {
+    if(!res || !res.success){ (fail||alertErr)(res && res.error || '처리 중 오류가 발생했습니다.'); return; }
+    ok(res);
+  }).catch(err => (fail||alertErr)(fn === 'clinicSubmit'
+    ? '채점 결과를 받지 못했습니다. 목록으로 돌아가 이어서 풀기를 눌러 확인해 주세요.'
+    : '연결이 원활하지 않습니다. 잠시 후 다시 시도해 주세요.'));
+}
+function alertErr(msg){
+  app(`<div class="card"><div class="hello" style="font-size:16px">문제가 발생했습니다</div>
+    <div class="hello-sub">${esc(msg)}</div>
+    <button class="btn" onclick="goList()">목록으로</button></div>`);
+}
+
+/* ───────── 1. 학생번호 입력 ───────── */
+function renderSearch(err){
+  hdr();
+  app(`
+    <div class="search-wrap">
+      <div class="search-icon">✍️</div>
+      <div class="search-title">쓰기 클리닉</div>
+      <div class="search-sub">회원번호를 입력하면 응시한 시험과<br>클리닉 대상 시험을 확인할 수 있습니다.</div>
+      <label class="field-label">회원번호</label>
+      <input class="code-input" id="code-input" type="text" placeholder="U0000" maxlength="12"
+        autocomplete="off" autocorrect="off" autocapitalize="characters" spellcheck="false"
+        value="${esc(S.mc)}" oninput="onCodeInput()" onkeydown="if(event.key==='Enter')doSearch()">
+      <div class="code-hint">예: U1234 · 모르면 선생님께 문의하세요</div>
+      <div class="err-text" id="err" style="${err?'display:block':''}">${esc(err||'')}</div>
+      <button class="btn" id="search-btn" onclick="doSearch()" ${S.mc.length>=2?'':'disabled'}>확인하기</button>
+    </div>`);
+}
+function onCodeInput(){
+  const v = document.getElementById('code-input');
+  v.value = v.value.trim().toUpperCase();
+  document.getElementById('err').style.display = 'none';
+  document.getElementById('search-btn').disabled = v.value.length < 2;
+}
+function doSearch(){
+  const code = document.getElementById('code-input').value.trim().toUpperCase();
+  if(!code.startsWith('U')){ renderSearch('회원번호는 U로 시작합니다.'); return; }
+  S.mc = code;
+  const btn = document.getElementById('search-btn');
+  btn.disabled = true; btn.innerHTML = '<span class="spinner"></span>확인 중...';
+  call('clinicGetStudent', [code], res => {
+    if(!res.tests.length){ renderSearch('해당 회원번호의 응시 기록이 없습니다.'); return; }
+    S.name = res.name; S.threshold = res.threshold; S.tests = res.tests;
+    if(res.commonNote) S.commonNote = res.commonNote;
+    renderList();
+  }, msg => renderSearch(msg));
+}
+
+/* ───────── 2. 시험 목록 ───────── */
+function goList(){
+  loading();
+  call('clinicGetStudent', [S.mc], res => { S.tests = res.tests; S.name = res.name; renderList(); });
+}
+function renderList(){
+  hdr('<button class="back-btn" onclick="S.mc=\'\';renderSearch()">← 다른 번호</button>');
+  const eligibleCnt = S.tests.filter(t => t.eligible).length;
+  const rows = S.tests.map(t => {
+    let meta = '', action = '';
+    if(!t.eligible){
+      meta = '<span class="chip ok">통과</span>';
+    } else if(t.status === 'DONE'){
+      meta = `<span class="chip ok">클리닉 수료</span><span class="chip gray">${esc(t.completedAt)}</span>`;
+      meta += t.retest
+        ? `<span class="chip blue">재시험 ${fmt(t.retest.score)}/${fmt(t.retest.possible)}점</span>`
+        : '<span class="chip warn">재시험 대기</span>';
+    } else if(t.status === 'IN_PROGRESS'){
+      meta = `<span class="chip warn">진행 중 · ${t.round}회차</span><span class="chip gray">남은 문제 ${t.remaining}개</span>`;
+      action = `<button class="btn" onclick="startClinic('${jsq(t.testId)}')">이어서 풀기</button>`;
+    } else if(t.itemsReady){
+      meta = '<span class="chip red">클리닉 대상</span>';
+      action = `<button class="btn" onclick="startClinic('${jsq(t.testId)}')">클리닉 시작</button>`;
+    } else {
+      meta = '<span class="chip red">클리닉 대상</span><span class="chip gray">문제 준비 중</span>';
+    }
+    return `<div class="card"><div class="test-row">
+      <div class="test-top">
+        <div><div class="test-name">${esc(t.testId)}</div><div class="test-date">${esc(t.submittedAt)}</div></div>
+        <div class="test-score ${t.eligible?'low':''}">${fmt(t.score)}<small>/ ${fmt(t.possible)}</small></div>
+      </div>
+      <div class="test-meta">${meta}</div>
+      ${action}
+    </div></div>`;
+  }).join('');
+  app(`
+    <div class="hello">${esc(S.name || S.mc)} 학생</div>
+    <div class="hello-sub">${eligibleCnt
+      ? `${S.threshold}% 이하인 시험은 클리닉을 수료한 뒤 재시험에 응시할 수 있습니다.`
+      : '모든 시험이 클리닉 기준을 넘었습니다. 잘했어요!'}</div>
+    ${rows}`);
+}
+function fmt(n){ return Math.round(Number(n)*10)/10; }
+function jsq(s){ return String(s).replace(/\\/g,'\\\\').replace(/'/g,"\\'"); }
+
+/* ───────── 3. 클리닉 시작/이어하기 ───────── */
+function startClinic(testId){
+  S.testId = testId;
+  loading();
+  call('clinicStart', [S.mc, testId], res => {
+    if(res.status === 'DONE'){ renderDone(res); return; }
+    S.round = res.round; S.totalItems = res.totalItems;
+    if(res.commonNote) S.commonNote = res.commonNote;
+    S.items = res.items; S.answers = {}; S.idx = 0;
+    if(!S.items.length){ renderDone(res); return; }
+    renderItem();
+  });
+}
+
+function renderItem(){
+  hdr(`<button class="back-btn" onclick="confirmLeave()">← 목록</button>`);
+  const it = S.items[S.idx];
+  const n = S.items.length;
+  const answered = S.items.filter(x => (S.answers[x.key]||'').trim()).length;
+  const givenLabel = ({'2':'조건','3':'주어진 문장','4':'주어진 문장'})[it.pattern] || '';
+  const val = S.answers[it.key] || '';
+  const u = usedSet(it, val);
+
+  app(`
+    <div class="progress"><span>${S.round}회차 · ${S.idx+1} / ${n}</span><span>작성 ${answered}/${n}</span></div>
+    <div class="progress-track"><div class="progress-fill" style="width:${Math.round(answered/n*100)}%"></div></div>
+    <div class="card">
+      ${S.commonNote ? `<div class="q-note">※ ${esc(S.commonNote)}</div>` : ''}
+      <div class="q-inst">${esc(it.instruction)}</div>
+      ${it.prompt ? `<div class="q-prompt">${esc(it.prompt)}</div>` : ''}
+      ${it.words.length ? `<div class="q-given-label">제시어 (눌러서 넣기)</div>
+        ${it.rule ? `<div class="q-rule">${esc(it.rule)}</div>` : ''}
+        <div class="words">${it.words.map((w,i)=>`<span class="word ${u.used[i]?'used':''}" onclick="addWord(${i})">${esc(w)}</span>`).join('')}${(it.puncts||[]).map((p,i)=>`<span class="word punct ${u.pused[i]?'used':''}" onclick="addPunct(${i})">${esc(p)}</span>`).join('')}</div>` : ''}
+      ${it.given ? `<div class="q-given-label">${givenLabel}</div><div class="q-given">${esc(it.given)}</div>` : ''}
+      <textarea class="ans" id="ans" placeholder="영어 문장을 쓰세요" autocomplete="off" autocorrect="off"
+        autocapitalize="off" spellcheck="false" oninput="saveAns()">${esc(val)}</textarea>
+      <div class="ans-tools"><button class="link-btn" onclick="clearAns()">지우기</button></div>
+      <div class="btn-row">
+        <button class="btn ghost" onclick="move(-1)" ${S.idx===0?'disabled':''}>이전</button>
+        ${S.idx < n-1
+          ? `<button class="btn" onclick="move(1)">다음</button>`
+          : `<button class="btn" id="submit-btn" onclick="submitRound()">채점하기</button>`}
+      </div>
+      <div class="dots">${S.items.map((x,i)=>`<div class="dot ${(S.answers[x.key]||'').trim()?'filled':''} ${i===S.idx?'cur':''}" onclick="jump(${i})">${i+1}</div>`).join('')}</div>
+    </div>`);
+}
+function usedSet(it, val){
+  // 입력한 문장에 이미 들어간 제시어·문장부호 표시 (문장부호는 떼어서 비교)
+  const tokens = val.replace(/([.,!?;:])/g, ' $1 ').split(/\s+/).filter(Boolean);
+  const usedTok = {}, used = {}, pused = {};
+  it.words.forEach((w,i) => {
+    const wt = w.split(/\s+/);
+    for(let j=0; j+wt.length<=tokens.length; j++){
+      let ok = true;
+      for(let k=0;k<wt.length;k++){ if(usedTok[j+k] || tokens[j+k] !== wt[k]){ ok = false; break; } }
+      if(ok){ used[i] = true; for(let k=0;k<wt.length;k++) usedTok[j+k] = true; break; }
+    }
+  });
+  (it.puncts||[]).forEach((p,i) => {
+    for(let j=0;j<tokens.length;j++){ if(!usedTok[j] && tokens[j] === p){ pused[i] = true; usedTok[j] = true; break; } }
+  });
+  return { used, pused };
+}
+function saveAns(){
+  const it = S.items[S.idx];
+  S.answers[it.key] = fixQuotes(document.getElementById('ans').value);
+}
+// 아이폰 스마트 구두점: 둥근 따옴표를 곧은 따옴표로 (채점은 서버에서도 한 번 더 통일)
+function fixQuotes(s){
+  return String(s||'').replace(/[\u2018\u2019\u201A\u201B\u2032\u02BC\u0060\u00B4]/g, "'").replace(/[\u201C\u201D\u201E\u201F\u2033]/g, '"').replace(/\u00A0/g, ' ');
+}
+function addWord(i){
+  const it = S.items[S.idx];
+  const cur = (S.answers[it.key] || '').replace(/\s+$/,'');
+  S.answers[it.key] = (cur ? cur + ' ' : '') + it.words[i];
+  renderItem();
+  const ta = document.getElementById('ans'); ta.focus(); ta.setSelectionRange(ta.value.length, ta.value.length);
+}
+function addPunct(i){
+  // 문장부호는 앞 단어에 띄어쓰기 없이 붙임
+  const it = S.items[S.idx];
+  const cur = (S.answers[it.key] || '').replace(/\s+$/,'');
+  S.answers[it.key] = cur + it.puncts[i];
+  renderItem();
+  const ta = document.getElementById('ans'); ta.focus(); ta.setSelectionRange(ta.value.length, ta.value.length);
+}
+function clearAns(){ S.answers[S.items[S.idx].key] = ''; renderItem(); }
+function move(d){ saveAns(); S.idx = Math.max(0, Math.min(S.items.length-1, S.idx+d)); renderItem(); }
+function jump(i){ saveAns(); S.idx = i; renderItem(); }
+function confirmLeave(){
+  saveAns();
+  const answered = S.items.filter(x => (S.answers[x.key]||'').trim()).length;
+  if(answered && !confirm('채점하기 전에 나가면 이번 회차에 쓴 답은 저장되지 않습니다. 나갈까요?')) return;
+  goList();
+}
+
+function submitRound(){
+  saveAns();
+  const blanks = S.items.filter(x => !(S.answers[x.key]||'').trim());
+  if(blanks.length){
+    if(!confirm(`아직 쓰지 않은 문제가 ${blanks.length}개 있습니다. 빈 문제는 오답 처리됩니다. 채점할까요?`)){
+      S.idx = S.items.indexOf(blanks[0]); renderItem(); return;
+    }
+  }
+  const btn = document.getElementById('submit-btn');
+  if(btn){ btn.disabled = true; btn.innerHTML = '<span class="spinner"></span>채점 중...'; }
+  const payload = S.items.map(x => ({ key: x.key, answer: S.answers[x.key] || '' }));
+  call('clinicSubmit', [S.mc, S.testId, payload], res => renderResult(res), msg => {
+    if(btn){ btn.disabled = false; btn.textContent = '채점하기'; }
+    alert(msg);
+  });
+}
+
+/* ───────── 4. 채점 결과 ───────── */
+function renderResult(res){
+  hdr('<span class="badge">' + res.round + '회차 결과</span>');
+  const list = res.results.map((r,i) => `
+    <div class="card res ${r.correct?'':'x'}">
+      <div class="res-head"><span class="res-no">${i+1}번</span>
+        <span class="chip ${r.correct?'ok':'red'}">${r.correct?'정답':'오답'}</span></div>
+      ${r.prompt ? `<div class="res-line">${esc(r.prompt)}</div>` : ''}
+      ${r.pattern!=='1' && r.given ? `<div class="res-line" style="color:var(--text-sub)">${esc(r.given)}</div>` : ''}
+      <div class="res-line"><b>내 답</b><span class="res-mine ${r.correct?'':'x'}">${esc(r.studentAnswer) || '(빈칸)'}</span></div>
+      ${r.correct ? '' : `<div class="res-line"><b>정답</b><span class="res-answer">${esc(r.answer)}</span></div>`}
+      ${r.explanation ? `<div class="res-exp">${esc(r.explanation)}</div>` : ''}
+    </div>`).join('');
+
+  const done = res.status === 'DONE';
+  app(`
+    <div class="sum">
+      <div class="sum-box"><div class="sum-num" style="color:var(--green)">${res.correctCount}</div><div class="sum-lbl">맞힌 문제</div></div>
+      <div class="sum-box"><div class="sum-num" style="color:${res.wrongCount?'var(--red)':'var(--text-hint)'}">${res.wrongCount}</div><div class="sum-lbl">다시 풀 문제</div></div>
+    </div>
+    ${done ? '' : `<div class="card" style="background:var(--amber-light);border-color:#f0d9b0;font-size:14px;line-height:1.6;color:var(--amber)">
+      틀린 문제의 정답과 해설을 확인한 뒤, 틀린 ${res.wrongCount}문제를 다시 풀어 보세요. 모두 맞히면 클리닉이 수료됩니다.</div>`}
+    ${list}
+    <div style="position:sticky;bottom:12px">
+      ${done
+        ? `<button class="btn" onclick="renderDone(${esc(JSON.stringify({completedAt:res.completedAt}))})">수료 확인</button>`
+        : `<button class="btn" onclick="startClinic('${jsq(S.testId)}')">틀린 문제 다시 풀기 (${res.wrongCount}개)</button>`}
+    </div>`);
+}
+
+/* ───────── 5. 수료 ───────── */
+function renderDone(res){
+  hdr('<button class="back-btn" onclick="goList()">← 목록</button>');
+  app(`
+    <div class="card done-wrap">
+      <div class="done-icon">🎉</div>
+      <div class="done-title">축하합니다,<br>클리닉을 수료하셨습니다.</div>
+      <div class="done-text">이제 담당 선생님에게 재시험 문제를 받아<br>응시하시면 됩니다.</div>
+      ${res && res.message ? `<div class="done-text" style="margin-top:12px;font-size:13px">${esc(res.message)}</div>` : ''}
+      ${res && res.completedAt ? `<div style="margin-top:16px"><span class="chip gray">수료 ${esc(res.completedAt)}</span></div>` : ''}
+      <div style="margin-top:24px"><button class="btn" onclick="goList()">시험 목록으로</button></div>
+    </div>`);
+}
+
+renderSearch();
+</script>
+</body>
+</html>
