@@ -122,6 +122,7 @@ const HOME_API = 'https://script.google.com/macros/s/AKfycbzntGmvVcVgSrh8UjzFQGz
 const CMAT_API = 'https://script.google.com/macros/s/AKfycbw4Qj_GZvSlLHI7p94RuLY_EAiPPkvkVT9Q3hbDC_rCi0BZpKslueIw5n8_Qjt4rljQuA/exec'; // 「C-MAT Auto Scoring」
 const VOCA_URL = '/voca/';
 const OMR_URL = '/omr/';
+const SSO_APPS = { 'c-voca': ['voca', VOCA_URL], 'c-omr': ['omr', OMR_URL] }; // 1회용 입장권으로 자동 로그인하는 카드
 const KEY = 'celdu_student';
 const TTL = 3 * 60 * 60 * 1000; // 3시간
 
@@ -163,7 +164,7 @@ async function login(){
   try{
     const res = await post(HOME_API, 'verify', [branch, name, code], 1);
     if(!res || !res.success){ showErr(res && res.error || '확인하지 못했어요.'); return; }
-    const s = { code: res.code, name: res.name, branch: res.branch, voca: res.voca, omr: res.omr, at: Date.now() };
+    const s = { code: res.code, name: res.name, branch: res.branch, voca: res.voca, omr: res.omr, session: res.session || '', at: Date.now() };
     try{ sessionStorage.setItem(KEY, JSON.stringify(s)); }catch(e){}
     showHome(s);
   }catch(e){
@@ -214,11 +215,28 @@ function showHome(s){
     { id:'c-report', href:'/test/report/', ic:'ic-blue', icon:'📊', title:'성적표', desc:'CMAT 성적, 코멘트, 오답 노트를 봐요.', chip:'확인 중…' },
     { id:'c-clinic', href:'/test/clinic/', ic:'ic-purple', icon:'✍️', title:'쓰기 클리닉', desc:'서술형·논술형 클리닉을 풀어요.', chip:'확인 중…' },
   ];
-  if(s.voca) list.push({ id:'c-voca', href:VOCA_URL, ic:'ic-amber', icon:'🔤', title:'C-VOCA 단어시험', desc:'단어시험을 보고 지난 기록을 봐요. (회원코드 뒤 4자리로 로그인)' });
+  if(s.voca) list.push({ id:'c-voca', href:VOCA_URL, ic:'ic-amber', icon:'🔤', title:'C-VOCA 단어시험', desc:'단어시험을 보고 지난 기록을 봐요.' });
   if(s.omr) list.push({ id:'c-omr', href:OMR_URL, ic:'ic-red', icon:'🧾', title:'영어 모의고사 OMR', desc:'모의고사 답안을 입력하고 결과를 봐요.' });
   $('cards').innerHTML = list.map(card).join('');
+  if(s.session) Object.keys(SSO_APPS).forEach(id => { const a = $(id); if(a) a.addEventListener('click', e => openWithTicket(e, id, s)); });
   window.scrollTo(0,0);
   loadSummary(s);
+}
+
+// C-VOCA·OMR: 누를 때마다 5분짜리 1회용 입장권을 받아 주소에 붙여 이동 → 각 앱에서 자동 로그인
+// 입장권을 못 받으면 예전처럼 각 앱 로그인 화면으로 이동
+async function openWithTicket(e, id, s){
+  e.preventDefault();
+  const [app, url] = SSO_APPS[id];
+  const desc = e.currentTarget.querySelector('.card-desc');
+  const old = desc.textContent;
+  desc.textContent = '들어가는 중…';
+  try{
+    const r = await post(HOME_API, 'ticket', [s.session, app], 1);
+    if(r && r.success && r.ticket){ location.href = url + '?t=' + encodeURIComponent(r.ticket); return; }
+  }catch(err){}
+  desc.textContent = old;
+  location.href = url;
 }
 
 // 카드 위 요약 (CMAT 공개 함수. 실패해도 카드는 그대로 쓸 수 있음)
