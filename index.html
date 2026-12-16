@@ -69,12 +69,19 @@
 
   /* ---------- 학생 홈 바로가기 ---------- */
 
+  .cta-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem;
+    margin-top: 0.5rem;
+  }
+  @media (max-width: 30rem) { .cta-row { grid-template-columns: 1fr; } }
+
   .student-cta {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 1rem;
-    margin-top: 0.5rem;
     padding: 1.1rem 1.35rem;
     background: var(--accent);
     color: #fff;
@@ -89,6 +96,8 @@
   .student-cta .cta-sub { display: block; font-size: 0.875rem; opacity: 0.9; line-height: 1.5; margin-top: 0.15rem; }
   .student-cta .cta-arrow { font-size: 1.6rem; line-height: 1; flex-shrink: 0; }
   @media (prefers-color-scheme: dark) { .student-cta { color: #10161D; } }
+  .student-cta.staff { background: var(--ink); }
+  @media (prefers-color-scheme: dark) { .student-cta.staff { color: #10161D; } }
 
   /* ---------- masthead ---------- */
 
@@ -321,13 +330,22 @@
     <p class="wordmark">Celdu</p>
     <h1>주식회사 셀듀</h1>
     <p class="lede">2010년부터 여섯 곳의 캠퍼스에서 학생들을 만나고 있습니다.</p>
-    <a class="student-cta" href="/my/">
-      <span>
-        <span class="cta-title">학생 홈</span>
-        <span class="cta-sub">CMAT 시험 · 성적표 · 클리닉 · 단어시험 · 모의고사 OMR</span>
-      </span>
-      <span class="cta-arrow" aria-hidden="true">→</span>
-    </a>
+    <nav class="cta-row" aria-label="바로가기">
+      <a class="student-cta" href="/my/">
+        <span>
+          <span class="cta-title">학생 홈</span>
+          <span class="cta-sub">CMAT 시험 · 성적표 · 클리닉 · 단어시험 · 모의고사 OMR</span>
+        </span>
+        <span class="cta-arrow" aria-hidden="true">→</span>
+      </a>
+      <a class="student-cta staff" href="/hub">
+        <span>
+          <span class="cta-title">직원 로그인</span>
+          <span class="cta-sub">CELDU 홈 · 업무관리 · 인사 · 연차 · 시간표</span>
+        </span>
+        <span class="cta-arrow" aria-hidden="true">→</span>
+      </a>
+    </nav>
   </header>
 
   <section aria-labelledby="about">
@@ -403,7 +421,6 @@
       <dt>문의</dt>
       <dd><a href="mailto:celdu_strategy@celdu.net">celdu_strategy@celdu.net</a></dd>
     </dl>
-    <p class="staff-login"><a href="/hub">직원 로그인</a></p>
     <p class="copyright">© 2026 주식회사 셀듀. 정상어학원은 해당 브랜드 권리자의 상표입니다.</p>
   </footer>
 
