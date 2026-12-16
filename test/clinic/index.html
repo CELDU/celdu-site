@@ -413,5 +413,23 @@ function renderDone(res){
 
 renderSearch();
 </script>
+<script>
+// 학생 홈(celdu.net/my)에서 넘어왔으면 회원번호를 자동으로 넣고 조회. 로고(CELDU)를 누르면 학생 홈으로
+(function(){
+  var s = null;
+  try{ s = JSON.parse(sessionStorage.getItem('celdu_student') || 'null'); }catch(e){}
+  if(!s || !s.code || Date.now() - s.at > 3*60*60*1000) return;
+  var st = document.createElement('style');
+  st.textContent = '.logo{cursor:pointer}.logo::before{content:"\\2039 ";font-weight:700}';
+  document.head.appendChild(st);
+  document.addEventListener('click', function(e){
+    if(e.target.closest && e.target.closest('.logo')) location.href = '/my/';
+  });
+  var el = document.getElementById('code-input');
+  if(!el || el.value) return;
+  el.value = s.code;
+  onCodeInput(); doSearch();
+})();
+</script>
 </body>
 </html>

@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>CELDU 학생 홈</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --green:#0F6E56;--green-light:#E1F5EE;--green-mid:#1D9E75;
+  --amber:#854F0B;--amber-light:#FAEEDA;
+  --blue:#1B5E8C;--blue-light:#E3F0F9;
+  --purple:#5B3E96;--purple-light:#EEE8F8;
+  --red:#A32D2D;--red-light:#FCEBEB;
+  --border:#e8e8e8;--bg:#f7f7f5;--white:#fff;
+  --text:#1a1a1a;--text-sub:#6b6b6b;--text-hint:#aaa;
+  --r:14px;--r-sm:9px;--shadow:0 1px 3px rgba(0,0,0,0.08);
+}
+body{font-family:-apple-system,BlinkMacSystemFont,'Pretendard','Apple SD Gothic Neo','Malgun Gothic','Segoe UI',sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
+.header{background:var(--white);border-bottom:1px solid var(--border);padding:0 16px;position:sticky;top:0;z-index:20;box-shadow:var(--shadow)}
+.header-inner{max-width:560px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;height:52px}
+.logo{font-size:17px;font-weight:800;color:var(--green);letter-spacing:-0.5px}
+.badge{font-size:12px;background:var(--green-light);color:var(--green);padding:4px 10px;border-radius:20px;font-weight:600}
+.link-btn{font-size:13px;color:var(--text-sub);background:none;border:1px solid var(--border);border-radius:20px;padding:5px 12px;cursor:pointer}
+.container{max-width:560px;margin:0 auto;padding:16px}
+.hidden{display:none!important}
+
+/* 로그인 */
+.login{display:flex;flex-direction:column;align-items:center;padding:32px 0 24px;text-align:center}
+.login-icon{width:64px;height:64px;background:var(--green-light);border-radius:20px;display:flex;align-items:center;justify-content:center;font-size:28px;margin-bottom:16px}
+.login-title{font-size:22px;font-weight:800;margin-bottom:6px;letter-spacing:-0.5px}
+.login-sub{font-size:14px;color:var(--text-sub);line-height:1.6;margin-bottom:24px}
+.field{width:100%;text-align:left;margin-bottom:14px}
+.field label{font-size:13px;color:var(--text-sub);margin-bottom:7px;display:block;font-weight:500}
+.input{width:100%;padding:14px 16px;border:1.5px solid var(--border);border-radius:var(--r-sm);font-size:16px;font-weight:600;color:var(--text);background:var(--white);-webkit-appearance:none;appearance:none}
+select.input{background:var(--white) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23999' stroke-width='1.6' fill='none'/%3E%3C/svg%3E") no-repeat right 16px center}
+.input:focus{outline:none;border-color:var(--green-mid)}
+.input.code{letter-spacing:1.5px;text-transform:uppercase}
+.hint{font-size:12px;color:var(--text-hint);margin-top:5px}
+.err{font-size:13px;color:var(--red);margin:2px 0 12px;width:100%;text-align:left;display:none}
+.btn{width:100%;padding:14px;border:none;border-radius:var(--r-sm);font-size:15px;font-weight:700;cursor:pointer;background:var(--green);color:white}
+.btn:disabled{opacity:0.4;cursor:not-allowed}
+.spinner{display:inline-block;width:14px;height:14px;border:2px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:spin .8s linear infinite;vertical-align:-2px;margin-right:6px}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* 홈 */
+.hello{padding:18px 4px 14px}
+.hello-name{font-size:21px;font-weight:800;letter-spacing:-0.5px}
+.hello-sub{font-size:13px;color:var(--text-sub);margin-top:4px}
+.cards{display:flex;flex-direction:column;gap:10px}
+.card{display:flex;align-items:center;gap:14px;background:var(--white);border:1px solid var(--border);border-radius:var(--r);padding:16px;box-shadow:var(--shadow);text-decoration:none;color:inherit;transition:transform .1s}
+.card:active{transform:scale(.99)}
+.card-icon{width:48px;height:48px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0}
+.card-body{flex:1;min-width:0}
+.card-title{font-size:16px;font-weight:700}
+.card-desc{font-size:13px;color:var(--text-sub);margin-top:3px;line-height:1.45}
+.card-arrow{color:var(--text-hint);font-size:20px}
+.chip{display:inline-block;font-size:12px;font-weight:700;padding:3px 9px;border-radius:20px;margin-top:6px}
+.chip.on{background:var(--green-light);color:var(--green)}
+.chip.off{background:#f0f0ee;color:var(--text-sub)}
+.chip.warn{background:var(--amber-light);color:var(--amber)}
+.ic-green{background:var(--green-light)}.ic-blue{background:var(--blue-light)}.ic-amber{background:var(--amber-light)}.ic-purple{background:var(--purple-light)}.ic-red{background:var(--red-light)}
+.foot{font-size:12px;color:var(--text-hint);text-align:center;margin:22px 0 10px;line-height:1.7}
+</style>
+</head>
+<body>
+<div class="header"><div class="header-inner">
+  <div class="logo">CELDU</div>
+  <span class="badge" id="hdr-badge">학생 홈</span>
+  <button class="link-btn hidden" id="logout-btn" onclick="logout()">다른 학생</button>
+</div></div>
+
+<div class="container">
+  <!-- 1. 학생 확인 -->
+  <div id="screen-login" class="login">
+    <div class="login-icon">🎓</div>
+    <div class="login-title">학생 홈</div>
+    <div class="login-sub">분원·이름·회원코드를 입력하면<br>시험, 성적표, 단어시험을 한 곳에서 볼 수 있어요.</div>
+
+    <div class="field">
+      <label for="branch">분원</label>
+      <select class="input" id="branch" onchange="check()">
+        <option value="">분원을 선택하세요</option>
+        <option value="남동">인천남동</option>
+        <option value="인하">인천인하</option>
+        <option value="소사옥길">부천소사옥길</option>
+        <option value="은계">시흥은계</option>
+        <option value="명지국제">부산명지국제</option>
+        <option value="율하">김해율하</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="name">이름</label>
+      <input class="input" id="name" type="text" placeholder="홍길동" maxlength="20" autocomplete="off" oninput="check()" onkeydown="if(event.key==='Enter')document.getElementById('code').focus()">
+    </div>
+    <div class="field">
+      <label for="code">회원코드</label>
+      <input class="input code" id="code" type="text" placeholder="U003123456" maxlength="14" autocomplete="off" autocorrect="off" autocapitalize="characters" spellcheck="false" oninput="onCode()" onkeydown="if(event.key==='Enter')login()">
+      <div class="hint">U로 시작하는 번호예요. 모르면 선생님께 물어보세요.</div>
+    </div>
+    <div class="err" id="err"></div>
+    <button class="btn" id="login-btn" onclick="login()" disabled>들어가기</button>
+  </div>
+
+  <!-- 2. 학생 홈 -->
+  <div id="screen-home" class="hidden">
+    <div class="hello">
+      <div class="hello-name" id="hello-name"></div>
+      <div class="hello-sub" id="hello-sub"></div>
+    </div>
+    <div class="cards" id="cards"></div>
+    <div class="foot">공용 기기를 쓰면 다 본 뒤 오른쪽 위 「다른 학생」을 눌러 주세요.</div>
+  </div>
+</div>
+
+<script>
+// celdu.net/my : 학생이 분원·이름·회원코드로 한 번 확인하면 CMAT 응시·성적표·클리닉·C-VOCA·OMR로 나눠 들어가는 페이지.
+// 확인은 「CELDU 학생 홈」 Apps Script(verify)가 시간표 DB 명단으로 한다.
+// 확인된 학생 정보는 이 탭의 sessionStorage(celdu_student)에만 두고, /test·/test/report·/test/clinic이 읽어 회원코드를 자동으로 넣는다.
+const HOME_API = 'https://script.google.com/macros/s/AKfycbzntGmvVcVgSrh8UjzFQGzI9V9on9f8zJEs-AWrXSqRB0pH8AwEaClgjWaVym5sL0Ur/exec'; // 「CELDU 학생 홈」
+const CMAT_API = 'https://script.google.com/macros/s/AKfycbw4Qj_GZvSlLHI7p94RuLY_EAiPPkvkVT9Q3hbDC_rCi0BZpKslueIw5n8_Qjt4rljQuA/exec'; // 「C-MAT Auto Scoring」
+const VOCA_URL = '/voca/';
+const OMR_URL = '/omr/';
+const KEY = 'celdu_student';
+const TTL = 3 * 60 * 60 * 1000; // 3시간
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const BRANCH_LABEL = { '남동':'인천남동', '인하':'인천인하', '소사옥길':'부천소사옥길', '은계':'시흥은계', '명지국제':'부산명지국제', '율하':'김해율하' };
+
+async function post(url, fn, args, tries){
+  let last;
+  for(let i=0;i<(tries||2);i++){
+    try{
+      const r = await fetch(url, { method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'},
+        body: JSON.stringify({ fn, args }), credentials:'omit', redirect:'follow' });
+      const j = await r.json();
+      if(!j.ok) throw new Error(j.error || '서버 오류');
+      return j.result;
+    }catch(e){ last = e; await new Promise(r=>setTimeout(r, 800*(i+1))); }
+  }
+  throw last;
+}
+
+/* ---------- 학생 확인 ---------- */
+function onCode(){
+  const el = $('code');
+  el.value = el.value.replace(/\s/g,'').toUpperCase();
+  check();
+}
+function check(){
+  $('err').style.display = 'none';
+  $('login-btn').disabled = !($('branch').value && $('name').value.trim() && $('code').value.length >= 4);
+}
+function showErr(m){ const e=$('err'); e.textContent=m; e.style.display='block'; }
+
+async function login(){
+  if($('login-btn').disabled) return;
+  const branch = $('branch').value, name = $('name').value.trim(), code = $('code').value.trim().toUpperCase();
+  const btn = $('login-btn');
+  btn.disabled = true; btn.innerHTML = '<span class="spinner"></span>확인 중...';
+  try{
+    const res = await post(HOME_API, 'verify', [branch, name, code], 1);
+    if(!res || !res.success){ showErr(res && res.error || '확인하지 못했어요.'); return; }
+    const s = { code: res.code, name: res.name, branch: res.branch, voca: res.voca, omr: res.omr, at: Date.now() };
+    try{ sessionStorage.setItem(KEY, JSON.stringify(s)); }catch(e){}
+    showHome(s);
+  }catch(e){
+    showErr('연결이 원활하지 않아요. 잠시 후 다시 눌러 주세요.');
+  }finally{
+    btn.innerHTML = '들어가기'; check();
+  }
+}
+
+function logout(){
+  try{ sessionStorage.removeItem(KEY); }catch(e){}
+  $('name').value = ''; $('code').value = ''; $('branch').value = '';
+  check();
+  $('screen-home').classList.add('hidden');
+  $('screen-login').classList.remove('hidden');
+  $('logout-btn').classList.add('hidden');
+  $('hdr-badge').classList.remove('hidden');
+  window.scrollTo(0,0);
+}
+
+/* ---------- 홈 ---------- */
+function card(o){
+  return `<a class="card" href="${esc(o.href)}" ${o.id?`id="${o.id}"`:''}>
+    <div class="card-icon ${o.ic}">${o.icon}</div>
+    <div class="card-body">
+      <div class="card-title">${esc(o.title)}</div>
+      <div class="card-desc">${esc(o.desc)}</div>
+      ${o.chip ? `<span class="chip off" id="${o.id}-chip">${esc(o.chip)}</span>` : ''}
+    </div>
+    <div class="card-arrow">›</div>
+  </a>`;
+}
+function setChip(id, text, cls){
+  const el = $(id + '-chip'); if(!el) return;
+  el.textContent = text; el.className = 'chip ' + (cls || 'off');
+}
+
+function showHome(s){
+  $('screen-login').classList.add('hidden');
+  $('screen-home').classList.remove('hidden');
+  $('logout-btn').classList.remove('hidden');
+  $('hdr-badge').classList.add('hidden');
+  $('hello-name').textContent = s.name + ' 학생';
+  $('hello-sub').textContent = (BRANCH_LABEL[s.branch] || s.branch) + ' · ' + s.code;
+
+  const list = [
+    { id:'c-test', href:'/test/', ic:'ic-green', icon:'📝', title:'CMAT 시험 보기', desc:'오늘 볼 시험의 답안을 제출해요.', chip:'확인 중…' },
+    { id:'c-report', href:'/test/report/', ic:'ic-blue', icon:'📊', title:'성적표', desc:'CMAT 성적, 코멘트, 오답 노트를 봐요.', chip:'확인 중…' },
+    { id:'c-clinic', href:'/test/clinic/', ic:'ic-purple', icon:'✍️', title:'쓰기 클리닉', desc:'서술형·논술형 클리닉을 풀어요.', chip:'확인 중…' },
+  ];
+  if(s.voca) list.push({ id:'c-voca', href:VOCA_URL, ic:'ic-amber', icon:'🔤', title:'C-VOCA 단어시험', desc:'단어시험을 보고 지난 기록을 봐요. (회원코드 뒤 4자리로 로그인)' });
+  if(s.omr) list.push({ id:'c-omr', href:OMR_URL, ic:'ic-red', icon:'🧾', title:'영어 모의고사 OMR', desc:'모의고사 답안을 입력하고 결과를 봐요.' });
+  $('cards').innerHTML = list.map(card).join('');
+  window.scrollTo(0,0);
+  loadSummary(s);
+}
+
+// 카드 위 요약 (CMAT 공개 함수. 실패해도 카드는 그대로 쓸 수 있음)
+function loadSummary(s){
+  post(CMAT_API, 'getTodayTestsForMember', [s.code]).then(res => {
+    const n = (res && res.success && res.tests) ? res.tests.length : 0;
+    setChip('c-test', n ? `오늘 볼 시험 ${n}개` : '오늘 볼 시험 없음', n ? 'on' : 'off');
+  }).catch(() => setChip('c-test', '눌러서 확인', 'off'));
+
+  post(CMAT_API, 'getStudentReports', [s.code]).then(res => {
+    const r = (res && res.success && res.reports) || [];
+    if(!r.length){ setChip('c-report', '아직 성적 없음', 'off'); return; }
+    setChip('c-report', `성적표 ${r.length}개 · 최근 ${r[0].testId || ''}`, 'on');
+  }).catch(() => setChip('c-report', '눌러서 확인', 'off'));
+
+  post(CMAT_API, 'clinicGetStudent', [s.code]).then(res => {
+    const t = (res && res.success && res.tests) || [];
+    setChip('c-clinic', t.length ? `응시한 시험 ${t.length}개` : '응시 기록 없음', t.length ? 'on' : 'off');
+  }).catch(() => setChip('c-clinic', '눌러서 확인', 'off'));
+}
+
+/* ---------- 시작 ---------- */
+(function(){
+  let s = null;
+  try{ s = JSON.parse(sessionStorage.getItem(KEY) || 'null'); }catch(e){}
+  if(s && s.code && Date.now() - s.at < TTL) showHome(s);
+  else { try{ sessionStorage.removeItem(KEY); }catch(e){} }
+})();
+</script>
+</body>
+</html>
