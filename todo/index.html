@@ -1,13 +1,31 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-<meta charset="utf-8">
-<title>CELDU 업무 지시·할일 관리</title>
+<meta charset="UTF-8">
 <meta name="robots" content="noindex">
-<meta http-equiv="refresh" content="0; url=https://script.google.com/macros/s/AKfycbwRF9LBveLBPcMXyQ4s6opz5PahFU-hiscybDlDKzhz4d77mG4mCjmS8ykv1LjxhG7N8Q/exec">
-<script>location.replace("https://script.google.com/macros/s/AKfycbwRF9LBveLBPcMXyQ4s6opz5PahFU-hiscybDlDKzhz4d77mG4mCjmS8ykv1LjxhG7N8Q/exec");</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CELDU 업무 지시·할일 관리</title>
+<style>
+html,body{margin:0;height:100%;background:#fff}
+iframe{display:block;border:0;width:100%;height:100%}
+.msg{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;font:14px -apple-system,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;color:#888;z-index:-1;text-align:center;line-height:1.7}
+</style>
 </head>
 <body>
-<p>업무 지시·할일 관리 화면으로 이동 중입니다… <a href="https://script.google.com/macros/s/AKfycbwRF9LBveLBPcMXyQ4s6opz5PahFU-hiscybDlDKzhz4d77mG4mCjmS8ykv1LjxhG7N8Q/exec">바로 가기</a></p>
+<div class="msg" id="msg">불러오는 중…</div>
+<script>
+// CELDU 업무관리 웹앱(Apps Script)을 celdu.net/todo 주소로 보여주는 페이지.
+// "셀듀 로그인" 앱이 #t=티켓 을 붙여 돌려보내면, 주소창에서 지운 뒤 웹앱에 넘긴다.
+(function () {
+  var EXEC = 'https://script.google.com/macros/s/AKfycbwRF9LBveLBPcMXyQ4s6opz5PahFU-hiscybDlDKzhz4d77mG4mCjmS8ykv1LjxhG7N8Q/exec'; // "CELDU 업무관리 웹앱"
+  var m = location.hash.match(/^#t=([^&]+)/);
+  var src = EXEC + '?embed=todo' + (m ? '&t=' + m[1] : '');
+  if (location.hash) history.replaceState(null, '', location.pathname);
+  var f = document.createElement('iframe');
+  f.src = src;
+  f.title = 'CELDU 업무 지시·할일 관리';
+  document.body.appendChild(f);
+})();
+</script>
 </body>
 </html>
