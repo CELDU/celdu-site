@@ -164,7 +164,7 @@ async function login(){
   try{
     const res = await post(HOME_API, 'verify', [branch, name, code], 1);
     if(!res || !res.success){ showErr(res && res.error || '확인하지 못했어요.'); return; }
-    const s = { code: res.code, name: res.name, branch: res.branch, voca: res.voca, omr: res.omr, session: res.session || '', at: Date.now() };
+    const s = { code: res.code, name: res.name, branch: res.branch, voca: res.voca, omr: res.omr, test: !!res.test, session: res.session || '', at: Date.now() };
     try{ sessionStorage.setItem(KEY, JSON.stringify(s)); }catch(e){}
     showHome(s);
   }catch(e){
@@ -208,7 +208,7 @@ function showHome(s){
   $('logout-btn').classList.remove('hidden');
   $('hdr-badge').classList.add('hidden');
   $('hello-name').textContent = s.name + ' 학생';
-  $('hello-sub').textContent = (BRANCH_LABEL[s.branch] || s.branch) + ' · ' + s.code;
+  $('hello-sub').textContent = (BRANCH_LABEL[s.branch] || s.branch) + ' · ' + s.code + (s.test ? ' · 테스트 계정' : '');
 
   const list = [
     { id:'c-test', href:'/test/', ic:'ic-green', icon:'📝', title:'CMAT 시험 보기', desc:'오늘 볼 시험의 답안을 제출해요.', chip:'확인 중…' },

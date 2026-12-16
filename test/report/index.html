@@ -174,7 +174,7 @@ function onInput(){
 
 function doSearch(){
   const code = document.getElementById('code-input').value.trim().toUpperCase();
-  if(!code.startsWith('U')){ showErr('회원번호는 U로 시작합니다.'); return; }
+  if(!/^(U|TEST)/.test(code)){ showErr('회원번호는 U로 시작합니다.'); return; }
 
   const btn = document.getElementById('search-btn');
   btn.disabled = true; btn.innerHTML = '<span class="spinner"></span>조회 중...';

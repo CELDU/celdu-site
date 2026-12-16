@@ -323,7 +323,7 @@ function collectBlankQids(){
 
 // ── 1단계: 회원코드 → 오늘 시험 찾기 ──────────────────
 function validCode(val){
-  if(!val.startsWith('U')) return '회원코드는 U로 시작해야 합니다. (예: U1234)';
+  if(!/^(U|TEST)/.test(val)) return '회원코드는 U로 시작해야 합니다. (예: U1234)';
   if(val.length<4) return '올바른 회원코드를 입력해주세요.';
   return '';
 }
