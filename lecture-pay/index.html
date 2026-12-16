@@ -13,7 +13,16 @@
 </style>
 </head>
 <body>
-<iframe src="https://script.google.com/macros/s/AKfycbwG22fJAAq8Cwg3C8ikjSwDBoa4VbmT6ihQ7lQYuvaNyD-FaSOQTTO1Zvtb8Rid5WCc/exec" title="방학특강 수당 관리" allow="clipboard-write"></iframe>
+<iframe id="app" title="방학특강 수당 관리" allow="clipboard-write"></iframe>
+<script>
+// 본부 구글 로그인: "셀듀 로그인" 앱이 #t=티켓 을 붙여 돌려보내면, 주소창에서 지운 뒤 웹앱에 넘긴다.
+(function () {
+  var EXEC = 'https://script.google.com/macros/s/AKfycbwG22fJAAq8Cwg3C8ikjSwDBoa4VbmT6ihQ7lQYuvaNyD-FaSOQTTO1Zvtb8Rid5WCc/exec';
+  var m = location.hash.match(/^#t=([^&]+)/);
+  if (location.hash) history.replaceState(null, '', location.pathname);
+  document.getElementById('app').src = EXEC + (m ? '?t=' + m[1] : '');
+})();
+</script>
 <div class="fallback">화면이 안 보이면 <a href="https://script.google.com/macros/s/AKfycbwG22fJAAq8Cwg3C8ikjSwDBoa4VbmT6ihQ7lQYuvaNyD-FaSOQTTO1Zvtb8Rid5WCc/exec" target="_blank" rel="noopener">여기</a>를 누르세요.</div>
 </body>
 </html>
