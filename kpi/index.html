@@ -16,6 +16,14 @@ a.btn.alt{background:#fff;color:#1f3864;border:1px solid #1f3864}
 </style>
 </head>
 <body>
+<script>
+// CELDU 홈(celdu.net/hub)에서 #t=티켓 을 붙여 오면 선택 화면 없이 바로 대시보드로 (2026-12-18)
+// 대시보드는 '소유자로 실행'이라 계정 여러 개가 로그인된 브라우저에서도 열림. 권한은 앱 안 「대시보드_허용」 목록으로 확인.
+(function () {
+  var m = location.hash.match(/^#t=([^&]+)/);
+  if (m) location.replace('https://script.google.com/macros/s/AKfycbxo8aojftRORxfHBplo-ygZVsJhvcRvH23VUpEurFkZ_c_z9eXJjWUk4aHdDkIKaf91/exec?t=' + m[1]);
+})();
+</script>
 <!-- celdu.net/kpi → 인사평가 대시보드(Apps Script 웹앱, 보는 사람 권한으로 실행).
 셀듀 계정은 /a/macros/celdu.net/ 주소, 외부 Google 계정(gmail)은 /macros/ 주소로만 열려서 선택 화면을 둠. -->
 <div class="box">
