@@ -44,6 +44,10 @@ button,input,textarea{font:inherit}
 .me{background:var(--me);color:#fff;border-top-right-radius:4px;align-self:flex-end}
 .src{display:inline-block;margin-top:8px;font-size:13px;font-weight:700;color:var(--navy);background:light-dark(#fff3dc,#3a2c10);color:light-dark(#8a5300,#ffcf7a);padding:2px 10px;border-radius:999px}
 .wait{color:var(--soft)}
+.shots{display:flex;flex-direction:column;gap:8px;margin-top:10px;white-space:normal}
+.shots a{display:block;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--bg)}
+.shots img{display:block;width:100%;max-width:420px;height:auto}
+.shots .ph{padding:14px;font-size:13px;color:var(--soft)}
 .chips{display:flex;gap:8px;flex-wrap:wrap;padding:0 20px 12px}
 .chip{border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:999px;padding:8px 14px;min-height:40px;cursor:pointer;font-size:14px}
 .chip:hover{border-color:var(--orange)}
@@ -110,7 +114,7 @@ function blocked(text){
   const others = Object.entries(BRANCHES).filter(([k]) => k !== key)
     .flatMap(([,b]) => [b.name, b.name.replace(/분원$/, "")]).concat(["남동","인하분원","인하점","옥길","명지","율하","은계"].filter(n => !B.name.includes(n)));
   if (others.some(n => text.includes(n))) return true;
-  return COMPARE.test(text) && PLACE.test(text) && !/CHESS|ACE|체스|에이스/i.test(text);
+  return COMPARE.test(text) && PLACE.test(text) && !/CHESS|ACE|체스|에이스|초등|중등|고등|H-?group|에이치/i.test(text);
 }
 const blockedReply = () => `죄송하지만 이 도우미는 ${B.name}의 안내 규정만 안내해 드리고 있어요. 다른 분원이나 다른 학원의 운영 기준은 안내하거나 비교해 드릴 수 없는 점 양해 부탁드립니다.\n\n${B.name} 규정 중 궁금하신 점이 있으면 편하게 물어봐 주세요.`;
 
@@ -130,6 +134,28 @@ function render(el, text){
   if (src){ const s = document.createElement("span"); s.className = "src"; s.textContent = "근거 · " + src; el.appendChild(document.createElement("br")); el.appendChild(s); }
 }
 
+// 답변에 붙은 안내 이미지 (분원이 웍스에 올린 이미지)
+function showImages(el, images){
+  if (!Array.isArray(images) || !images.length) return;
+  const box = document.createElement("div"); box.className = "shots";
+  el.appendChild(box);
+  images.forEach(im => {
+    const a = document.createElement("a"); a.target = "_blank"; a.rel = "noopener";
+    const ph = document.createElement("div"); ph.className = "ph"; ph.textContent = "이미지를 불러오고 있어요…";
+    a.appendChild(ph); box.appendChild(a);
+    fetch(API, { method: "POST", body: JSON.stringify({ action: "img", branch: key, id: im.id }) })
+      .then(r => r.json()).then(d => {
+        if (!d.ok || !d.data) { ph.textContent = "이미지를 불러오지 못했어요."; return; }
+        const bin = atob(d.data), buf = new Uint8Array(bin.length);
+        for (let i = 0; i < bin.length; i++) buf[i] = bin.charCodeAt(i);
+        const url = URL.createObjectURL(new Blob([buf], { type: d.mimeType || "image/png" }));
+        const img = document.createElement("img"); img.src = url; img.alt = (im.name || "안내 이미지");
+        img.addEventListener("load", () => { log.scrollTop = log.scrollHeight; });
+        a.href = url; a.replaceChildren(img);
+      }).catch(() => { ph.textContent = "이미지를 불러오지 못했어요."; });
+  });
+}
+
 async function ask(text){
   text = text.trim();
   if (!text || busy) return;
@@ -141,15 +167,16 @@ async function ask(text){
     const res = await fetch(API, { method: "POST", body: JSON.stringify({ branch: key, question: text, client, history: history.slice(-4) }) });
     const data = await res.json();
     el.classList.remove("wait");
-    if (data.ok) { render(el, data.answer); if (!data.blocked) history.push({ q: text, a: data.answer }); }
+    if (data.ok) { render(el, data.answer); showImages(el, data.images); if (!data.blocked) history.push({ q: text, a: data.answer }); }
     else if (data.error === "rate_limited") el.textContent = "질문이 많아 잠시 쉬고 있어요. 조금 뒤에 다시 물어봐 주세요.";
-    else el.textContent = "답변을 가져오지 못했어요. 분원 대표번호 " + B.phone + "로 문의해 주세요.";
+    else el.textContent = "답변을 가져오지 못했어요. " + contact() + "로 문의해 주세요.";
   } catch(e){
     el.classList.remove("wait");
-    el.textContent = "연결이 원활하지 않아요. 잠시 뒤 다시 시도하시거나 분원 대표번호 " + B.phone + "로 문의해 주세요.";
+    el.textContent = "연결이 원활하지 않아요. 잠시 뒤 다시 시도하시거나 " + contact() + "로 문의해 주세요.";
   } finally { busy = false; send.disabled = false; log.scrollTop = log.scrollHeight; }
 }
 
+const contact = () => B.phone ? "분원 대표번호 " + B.phone : "분원";
 function fit(){ q.style.height = "auto"; q.style.height = Math.min(q.scrollHeight, 140) + "px"; }
 
 function load(){
@@ -161,7 +188,9 @@ function load(){
   document.title = B.name + " 안내 도우미";
   $("switch").innerHTML = Object.entries(BRANCHES).map(([k,b]) => `<a href="#${k}"${k===key?' aria-current="page"':''}>${b.name.replace("분원","")}${b.ready?"":" (준비 중)"}</a>`).join("");
   const c = $("contact"); c.innerHTML = "";
-  const rows = B.ready ? [["대표번호",B.phone],["문자",B.sms],["카카오톡",B.kakao],["블로그",B.blog]] : [["상태","규정 준비 중"]];
+  let rows = [["대표번호",B.phone],["문자",B.sms],["카카오톡",B.kakao],["블로그",B.blog]].filter(([,v]) => v);
+  if (!B.ready) rows = [["상태","안내 준비 중"]].concat(rows);
+  else if (!rows.length) rows = [["문의","분원으로 직접 문의해 주세요"]];
   rows.forEach(([t,v]) => { const dt=document.createElement("dt"); dt.textContent=t; const dd=document.createElement("dd"); dd.textContent=v; c.append(dt,dd); });
   if (!B.ready){
     $("sub").textContent = "이 분원의 안내 규정은 준비 중입니다";
@@ -170,8 +199,9 @@ function load(){
   }
   q.disabled = false; send.disabled = false;
   $("sub").textContent = "학원 규정에 대해 궁금한 점을 물어보세요";
-  add("bot", `안녕하세요, 학부모님. 정상어학원 ${B.name} 안내 도우미입니다.\n교육비 납부, 환불, 교재, 온라인 학습, 보강 기준 등 학원 규정에 대해 물어봐 주세요.`);
-  B.chips.forEach(t => { const b = document.createElement("button"); b.type="button"; b.className="chip"; b.textContent=t; b.addEventListener("click", () => ask(t)); chipsEl.appendChild(b); });
+  add("bot", `안녕하세요, 학부모님. 정상어학원 ${B.name} 안내 도우미입니다.\n` + (B.chips ? "교육비 납부, 환불, 교재, 온라인 학습, 보강 기준 등 학원 규정에 대해 물어봐 주세요." : "분원에서 올린 안내에 대해 궁금한 점을 물어봐 주세요."));
+  const chips = B.chips || (B.titles || []).slice(0, 6).map(t => t.replace(/[_]+/g, " ").trim() + " 알려주세요");
+  chips.forEach(t => { const b = document.createElement("button"); b.type="button"; b.className="chip"; b.textContent=t; b.addEventListener("click", () => ask(t)); chipsEl.appendChild(b); });
 }
 
 $("f").addEventListener("submit", e => { e.preventDefault(); ask(q.value); });
@@ -179,6 +209,21 @@ q.addEventListener("input", fit);
 q.addEventListener("keydown", e => { if (e.key === "Enter" && !e.shiftKey && !e.isComposing){ e.preventDefault(); ask(q.value); } });
 window.addEventListener("hashchange", load);
 load();
+
+// 서버에서 분원별 상태(안내가 올라왔는지)를 받아 와서 반영. 실패하면 이 파일의 기본값으로
+(async () => {
+  try {
+    const ctl = new AbortController(); setTimeout(() => ctl.abort(), 6000);
+    const d = await fetch(API, { signal: ctl.signal }).then(r => r.json());
+    Object.entries((d && d.branches) || {}).forEach(([k, v]) => {
+      if (!BRANCHES[k] || !v || typeof v !== "object") return;
+      BRANCHES[k].ready = !!v.ready;
+      if (v.phone && !BRANCHES[k].phone) BRANCHES[k].phone = v.phone;
+      BRANCHES[k].titles = Array.isArray(v.titles) ? v.titles : [];
+    });
+  } catch (e) { return; }
+  if (!history.length) load();   // 아직 대화를 시작하지 않았으면 새 상태로 다시 그림
+})();
 }
 </script>
 </body>
