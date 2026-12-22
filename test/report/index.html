@@ -6,17 +6,19 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
 <title>CELDU 성적 조회</title>
 <style>
+@import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css');
 *{box-sizing:border-box;margin:0;padding:0}
 :root{
-  --green:#0F6E56;--green-light:#E1F5EE;--green-mid:#1D9E75;
-  --amber:#854F0B;--amber-light:#FAEEDA;
-  --blue:#1B5E8C;--blue-light:#E3F0F9;
-  --red:#A32D2D;--red-light:#FCEBEB;
-  --border:#e8e8e8;--bg:#f7f7f5;--white:#fff;
-  --text:#1a1a1a;--text-sub:#6b6b6b;--text-hint:#aaa;
-  --r:14px;--r-sm:9px;--shadow:0 1px 3px rgba(0,0,0,0.08);
+  --green:#2f6fc4;--green-light:#e9f3fe;--green-mid:#6aa3e6;
+  --amber:#8a5a14;--amber-light:#fdf3e0;
+  --blue:#23798f;--blue-light:#e4f4f8;
+  --red:#c03a4a;--red-light:#fdecef;
+  --border:#dbe7f5;--bg:#f5f9fe;--white:#fff;
+  --text:#22344f;--text-sub:#5b6d87;--text-hint:#7d8da3;
+  --r:16px;--r-sm:11px;--shadow:0 4px 16px rgba(84,134,196,.08);
+  --ok:#1f7a5c;--ok-light:#e5f6ef;
 }
-body{font-family:-apple-system,BlinkMacSystemFont,'Pretendard','Segoe UI',sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
+body{font-family:'Pretendard Variable',Pretendard,-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;word-break:keep-all;background:linear-gradient(180deg,#dcebfb 0,#f5f9fe 300px) no-repeat,var(--bg);color:var(--text);min-height:100vh}
 .header{background:var(--white);border-bottom:1px solid var(--border);padding:0 16px;position:sticky;top:0;z-index:20;box-shadow:var(--shadow)}
 .header-inner{max-width:640px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;height:52px}
 .logo{font-size:17px;font-weight:800;color:var(--green);letter-spacing:-0.5px}
@@ -25,7 +27,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Pretendard','Segoe UI',sans-s
 
 /* 조회 */
 .search-wrap{display:flex;flex-direction:column;align-items:center;padding:40px 0 24px;text-align:center}
-.search-icon{width:64px;height:64px;background:var(--green-light);border-radius:20px;display:flex;align-items:center;justify-content:center;font-size:28px;margin-bottom:16px}
+.search-icon{width:64px;height:64px;background:#fff;border:1px solid #d3e3f5;border-radius:20px;display:flex;align-items:center;justify-content:center;font-size:28px;margin-bottom:16px}
 .search-title{font-size:22px;font-weight:800;margin-bottom:6px}
 .search-sub{font-size:14px;color:var(--text-sub);line-height:1.6;margin-bottom:24px}
 .field-label{font-size:13px;color:var(--text-sub);margin-bottom:7px;display:block;font-weight:500;text-align:left;width:100%}
@@ -53,46 +55,46 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Pretendard','Segoe UI',sans-s
 .bar-label{display:flex;justify-content:space-between;font-size:13px;margin-bottom:5px}
 .bar-label .name{color:var(--text);max-width:70%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .bar-label .val{color:var(--text-sub);font-weight:700}
-.bar-track{height:9px;background:#eee;border-radius:5px;overflow:hidden}
+.bar-track{height:9px;background:#e4eef9;border-radius:5px;overflow:hidden}
 .bar-fill{height:100%;border-radius:5px;background:linear-gradient(90deg,var(--green-mid),var(--green))}
 .bar-fill.mid{background:linear-gradient(90deg,#e0b76a,var(--amber))}
 .bar-fill.low{background:linear-gradient(90deg,#d97777,var(--red))}
 
-.comment-card{background:var(--green-light);border:1px solid #c5e8db;border-radius:var(--r);padding:18px;margin-bottom:14px}
+.comment-card{background:var(--green-light);border:1px solid #cfe0f3;border-radius:var(--r);padding:18px;margin-bottom:14px}
 .comment-title{font-size:14px;font-weight:700;color:var(--green);margin-bottom:10px;display:flex;align-items:center;gap:6px}
-.comment-text{font-size:14px;line-height:1.7;color:#0a3d31}
+.comment-text{font-size:14px;line-height:1.7;color:#22344f}
 
 .test-tabs{display:flex;gap:8px;margin-bottom:14px;overflow-x:auto;padding-bottom:4px}
 .test-tab{flex-shrink:0;padding:8px 14px;border:1.5px solid var(--border);border-radius:20px;font-size:13px;cursor:pointer;background:var(--white);white-space:nowrap}
 .test-tab.active{border-color:var(--green);background:var(--green-light);color:var(--green);font-weight:600}
 
 .muted{text-align:center;color:var(--text-hint);font-size:14px;padding:40px 16px}
-.spinner-lg{width:32px;height:32px;border:3px solid #eee;border-top-color:var(--green);border-radius:50%;animation:spin 0.8s linear infinite;margin:40px auto}
+.spinner-lg{width:32px;height:32px;border:3px solid #e4eef9;border-top-color:var(--green);border-radius:50%;animation:spin 0.8s linear infinite;margin:40px auto}
 @keyframes spin{to{transform:rotate(360deg)}}
 .spinner{width:16px;height:16px;border:2.5px solid rgba(255,255,255,0.4);border-top-color:white;border-radius:50%;animation:spin 0.7s linear infinite;display:inline-block;vertical-align:-3px;margin-right:6px}
 .hidden{display:none!important}
 .back-btn{font-size:13px;color:var(--text-sub);background:none;border:none;cursor:pointer;padding:4px}
 /* [오답노트] */
-.wn-card{background:#fff;border:1px solid #e8e8e8;border-radius:14px;padding:18px;margin-bottom:14px;box-shadow:0 1px 3px rgba(0,0,0,0.08)}
+.wn-card{background:#fff;border:1px solid #dbe7f5;border-radius:14px;padding:18px;margin-bottom:14px;box-shadow:0 1px 3px rgba(0,0,0,0.08)}
 .wn-title{font-size:14px;font-weight:700;margin-bottom:4px}
-.wn-sub{font-size:12px;color:#6b6b6b;margin-bottom:12px}
-.wn-item{border-top:1px solid #f0f0f0;padding:12px 0}
+.wn-sub{font-size:12px;color:#5b6d87;margin-bottom:12px}
+.wn-item{border-top:1px solid #e9f1fa;padding:12px 0}
 .wn-item:first-of-type,.wn-sub+.wn-item{border-top:none;padding-top:2px}
 .wn-hide{display:none}
-.wn-head{display:flex;justify-content:space-between;gap:8px;font-size:12px;color:#6b6b6b;margin-bottom:8px}
-.wn-q{font-weight:700;color:#1a1a1a;flex-shrink:0}
+.wn-head{display:flex;justify-content:space-between;gap:8px;font-size:12px;color:#5b6d87;margin-bottom:8px}
+.wn-q{font-weight:700;color:#22344f;flex-shrink:0}
 .wn-row{display:flex;gap:8px;font-size:14px;line-height:1.6;margin-bottom:3px}
 .wn-k{flex-shrink:0;width:38px;font-size:12px;font-weight:700;padding-top:2px}
-.wn-k.my{color:#A32D2D}.wn-k.ok{color:#0F6E56}
+.wn-k.my{color:#A32D2D}.wn-k.ok{color:var(--ok)}
 .wn-v{word-break:break-word;min-width:0}
 .wn-v .x{background:#FCEBEB;color:#A32D2D;text-decoration:line-through;border-radius:3px;padding:0 2px}
-.wn-v .o{background:#E1F5EE;color:#0F6E56;font-weight:700;border-radius:3px;padding:0 2px}
+.wn-v .o{background:var(--ok-light);color:var(--ok);font-weight:700;border-radius:3px;padding:0 2px}
 .wn-empty{color:#aaa}
-.wn-alt{font-size:12px;color:#6b6b6b}
+.wn-alt{font-size:12px;color:#5b6d87}
 .wn-why{margin-top:7px;background:#FAEEDA;color:#4a2c06;border-radius:9px;padding:9px 11px;font-size:13px;line-height:1.6}
 .wn-why b{color:#854F0B;margin-right:6px}
 .wn-wait{color:#9a7a4a;font-size:12px}
-.wn-more{width:100%;margin-top:4px;padding:10px;border:1px solid #e8e8e8;border-radius:9px;background:#fff;font-size:13px;cursor:pointer;color:#6b6b6b}
+.wn-more{width:100%;margin-top:4px;padding:10px;border:1px solid #dbe7f5;border-radius:9px;background:#fff;font-size:13px;cursor:pointer;color:#5b6d87}
 
 /* 클리닉·재시험 이력 */
 .hist-row{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:10px 0;border-top:1px solid var(--border);font-size:14px}
@@ -102,6 +104,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Pretendard','Segoe UI',sans-s
 .hist-v small{display:block;color:var(--text-hint);font-size:12px}
 .hist-tag{display:inline-block;font-size:12px;font-weight:700;padding:3px 9px;border-radius:20px;background:var(--green-light);color:var(--green)}
 .hist-tag.wait{background:var(--amber-light);color:var(--amber)}
+.search-icon svg{width:32px;height:32px;color:var(--green)}
 </style>
 </head>
 <body>
@@ -116,7 +119,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Pretendard','Segoe UI',sans-s
   </div>
   <div class="container">
     <div class="search-wrap">
-      <div class="search-icon">📊</div>
+      <div class="search-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.500 3.500v17h17M8 17v-4.500M12.500 17V8M17 17v-6.500"/></svg></div>
       <div class="search-title">성적 조회</div>
       <div class="search-sub">회원번호를 입력하면<br>성적과 코멘트를 확인할 수 있습니다.</div>
       <label class="field-label">회원번호</label>

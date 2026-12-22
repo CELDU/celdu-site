@@ -6,18 +6,20 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
 <title>CELDU 학생 홈</title>
 <style>
+@import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css');
 *{box-sizing:border-box;margin:0;padding:0}
 :root{
-  --green:#0F6E56;--green-light:#E1F5EE;--green-mid:#1D9E75;
-  --amber:#854F0B;--amber-light:#FAEEDA;
-  --blue:#1B5E8C;--blue-light:#E3F0F9;
-  --purple:#5B3E96;--purple-light:#EEE8F8;
-  --red:#A32D2D;--red-light:#FCEBEB;
-  --border:#e8e8e8;--bg:#f7f7f5;--white:#fff;
-  --text:#1a1a1a;--text-sub:#6b6b6b;--text-hint:#aaa;
-  --r:14px;--r-sm:9px;--shadow:0 1px 3px rgba(0,0,0,0.08);
+  --green:#2f6fc4;--green-light:#e9f3fe;--green-mid:#6aa3e6;
+  --amber:#8a5a14;--amber-light:#fdf3e0;
+  --blue:#23798f;--blue-light:#e4f4f8;
+  --purple:#5a6cc0;--purple-light:#ebeefb;
+  --red:#c03a4a;--red-light:#fdecef;
+  --border:#dbe7f5;--bg:#f5f9fe;--white:#fff;
+  --text:#22344f;--text-sub:#5b6d87;--text-hint:#7d8da3;
+  --r:16px;--r-sm:11px;--shadow:0 4px 16px rgba(84,134,196,.08);
+  --ok:#1f7a5c;--ok-light:#e5f6ef;
 }
-body{font-family:-apple-system,BlinkMacSystemFont,'Pretendard','Apple SD Gothic Neo','Malgun Gothic','Segoe UI',sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
+body{font-family:'Pretendard Variable',Pretendard,-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;word-break:keep-all;background:linear-gradient(180deg,#dcebfb 0,#f5f9fe 300px) no-repeat,var(--bg);color:var(--text);min-height:100vh}
 .header{background:var(--white);border-bottom:1px solid var(--border);padding:0 16px;position:sticky;top:0;z-index:20;box-shadow:var(--shadow)}
 .header-inner{max-width:560px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;height:52px}
 .logo{font-size:17px;font-weight:800;color:var(--green);letter-spacing:-0.5px}
@@ -28,7 +30,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Pretendard','Apple SD Gothic 
 
 /* 로그인 */
 .login{display:flex;flex-direction:column;align-items:center;padding:32px 0 24px;text-align:center}
-.login-icon{width:64px;height:64px;background:var(--green-light);border-radius:20px;display:flex;align-items:center;justify-content:center;font-size:28px;margin-bottom:16px}
+.login-icon{width:64px;height:64px;background:#fff;border:1px solid #d3e3f5;border-radius:20px;display:flex;align-items:center;justify-content:center;font-size:28px;margin-bottom:16px}
 .login-title{font-size:22px;font-weight:800;margin-bottom:6px;letter-spacing:-0.5px}
 .login-sub{font-size:14px;color:var(--text-sub);line-height:1.6;margin-bottom:24px}
 .field{width:100%;text-align:left;margin-bottom:14px}
@@ -58,10 +60,12 @@ select.input{background:var(--white) url("data:image/svg+xml,%3Csvg xmlns='http:
 .card-arrow{color:var(--text-hint);font-size:20px}
 .chip{display:inline-block;font-size:12px;font-weight:700;padding:3px 9px;border-radius:20px;margin-top:6px}
 .chip.on{background:var(--green-light);color:var(--green)}
-.chip.off{background:#f0f0ee;color:var(--text-sub)}
+.chip.off{background:#eaf0f7;color:var(--text-sub)}
 .chip.warn{background:var(--amber-light);color:var(--amber)}
-.ic-green{background:var(--green-light)}.ic-blue{background:var(--blue-light)}.ic-amber{background:var(--amber-light)}.ic-purple{background:var(--purple-light)}.ic-red{background:var(--red-light)}
+.card-icon svg{width:25px;height:25px}
+.ic-green{background:#e4eefb;color:#3f7fd6}.ic-blue{background:#e0f0f8;color:#2f8fc4}.ic-amber{background:#e2f2f5;color:#3a93ab}.ic-purple{background:#eaedfa;color:#6a83d6}.ic-red{background:#e8edf5;color:#5b7fae}
 .foot{font-size:12px;color:var(--text-hint);text-align:center;margin:22px 0 10px;line-height:1.7}
+.login-icon svg{width:32px;height:32px;color:var(--green)}
 </style>
 </head>
 <body>
@@ -74,7 +78,7 @@ select.input{background:var(--white) url("data:image/svg+xml,%3Csvg xmlns='http:
 <div class="container">
   <!-- 1. 학생 확인 -->
   <div id="screen-login" class="login">
-    <div class="login-icon">🎓</div>
+    <div class="login-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4L1.800 9 12 14l10.200-5zM6 11.200V16c1.500 1.800 3.500 2.700 6 2.700s4.500-.9 6-2.700v-4.800M22.200 9v6"/></svg></div>
     <div class="login-title">학생 홈</div>
     <div class="login-sub">분원·이름·회원코드를 입력하면<br>시험, 성적표, 단어시험을 한 곳에서 볼 수 있어요.</div>
 
@@ -211,12 +215,12 @@ function showHome(s){
   $('hello-sub').textContent = (BRANCH_LABEL[s.branch] || s.branch) + ' · ' + s.code + (s.test ? ' · 테스트 계정' : '');
 
   const list = [
-    { id:'c-test', href:'/test/', ic:'ic-green', icon:'📝', title:'CMAT 시험 보기', desc:'오늘 볼 시험의 답안을 제출해요.', chip:'확인 중…' },
-    { id:'c-report', href:'/test/report/', ic:'ic-blue', icon:'📊', title:'성적표', desc:'CMAT 성적, 코멘트, 오답 노트를 봐요.', chip:'확인 중…' },
-    { id:'c-clinic', href:'/test/clinic/', ic:'ic-purple', icon:'✍️', title:'쓰기 클리닉', desc:'서술형·논술형 클리닉을 풀어요.', chip:'확인 중…' },
+    { id:'c-test', href:'/test/', ic:'ic-green', icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2.800H7A2.500 2.500 0 0 0 4.500 5.300v13.400A2.500 2.500 0 0 0 7 21.200h10a2.500 2.500 0 0 0 2.500-2.500V8.300zM14 2.800v5.500h5.500M8.500 14.500l2.300 2.300 4.700-4.600"/></svg>', title:'CMAT 시험 보기', desc:'오늘 볼 시험의 답안을 제출해요.', chip:'확인 중…' },
+    { id:'c-report', href:'/test/report/', ic:'ic-blue', icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.500 3.500v17h17M8 17v-4.500M12.500 17V8M17 17v-6.500"/></svg>', title:'성적표', desc:'CMAT 성적, 코멘트, 오답 노트를 봐요.', chip:'확인 중…' },
+    { id:'c-clinic', href:'/test/clinic/', ic:'ic-purple', icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1-4.500L16.500 4a2.100 2.100 0 0 1 3 0l.5.500a2.100 2.100 0 0 1 0 3L8.500 19zM14.500 6l3.500 3.500M13 20.500h7.500"/></svg>', title:'쓰기 클리닉', desc:'서술형·논술형 클리닉을 풀어요.', chip:'확인 중…' },
   ];
-  if(s.voca) list.push({ id:'c-voca', href:VOCA_URL, ic:'ic-amber', icon:'🔤', title:'C-VOCA 단어시험', desc:'단어시험을 보고 지난 기록을 봐요.' });
-  if(s.omr) list.push({ id:'c-omr', href:OMR_URL, ic:'ic-red', icon:'🧾', title:'영어 모의고사 OMR', desc:'모의고사 답안을 입력하고 결과를 봐요.' });
+  if(s.voca) list.push({ id:'c-voca', href:VOCA_URL, ic:'ic-amber', icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.500C10 4.800 7 4.200 3 4.500v14c4-.3 7 .3 9 2 2-1.700 5-2.300 9-2v-14c-4-.3-7 .3-9 2zM12 6.500v14"/></svg>', title:'C-VOCA 단어시험', desc:'단어시험을 보고 지난 기록을 봐요.' });
+  if(s.omr) list.push({ id:'c-omr', href:OMR_URL, ic:'ic-red', icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2.500"/><circle cx="8.500" cy="8.500" r="1.200"/><circle cx="8.500" cy="15.500" r="1.200"/><path d="M12.500 8.500h4M12.500 15.500h4"/></svg>', title:'영어 모의고사 OMR', desc:'모의고사 답안을 입력하고 결과를 봐요.' });
   $('cards').innerHTML = list.map(card).join('');
   if(s.session) Object.keys(SSO_APPS).forEach(id => { const a = $(id); if(a) a.addEventListener('click', e => openWithTicket(e, id, s)); });
   window.scrollTo(0,0);

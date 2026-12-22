@@ -6,18 +6,20 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
 <title>CELDU 답안 제출</title>
 <style>
+@import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css');
 *{box-sizing:border-box;margin:0;padding:0}
 :root{
-  --green:#0F6E56;--green-light:#E1F5EE;--green-mid:#1D9E75;
-  --amber:#854F0B;--amber-light:#FAEEDA;
-  --purple:#6B3FA0;--purple-light:#F0E9F9;
-  --blue:#1B5E8C;--blue-light:#E3F0F9;
-  --red:#A32D2D;--red-light:#FCEBEB;
-  --border:#e8e8e8;--bg:#f7f7f5;--white:#fff;
-  --text:#1a1a1a;--text-sub:#6b6b6b;--text-hint:#aaa;
-  --r:14px;--r-sm:9px;--shadow:0 1px 3px rgba(0,0,0,0.08);
+  --green:#2f6fc4;--green-light:#e9f3fe;--green-mid:#6aa3e6;
+  --amber:#8a5a14;--amber-light:#fdf3e0;
+  --purple:#5a6cc0;--purple-light:#ebeefb;
+  --blue:#23798f;--blue-light:#e4f4f8;
+  --red:#c03a4a;--red-light:#fdecef;
+  --border:#dbe7f5;--bg:#f5f9fe;--white:#fff;
+  --text:#22344f;--text-sub:#5b6d87;--text-hint:#7d8da3;
+  --r:16px;--r-sm:11px;--shadow:0 4px 16px rgba(84,134,196,.08);
+  --ok:#1f7a5c;--ok-light:#e5f6ef;
 }
-body{font-family:-apple-system,BlinkMacSystemFont,'Pretendard','Segoe UI',sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
+body{font-family:'Pretendard Variable',Pretendard,-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;word-break:keep-all;background:linear-gradient(180deg,#dcebfb 0,#f5f9fe 300px) no-repeat,var(--bg);color:var(--text);min-height:100vh}
 .header{background:var(--white);border-bottom:1px solid var(--border);padding:0 16px;position:sticky;top:0;z-index:20;box-shadow:var(--shadow)}
 .header-inner{max-width:600px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;height:52px}
 .logo{font-size:17px;font-weight:800;color:var(--green);letter-spacing:-0.5px}
@@ -27,16 +29,16 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Pretendard','Segoe UI',sans-s
 .progress-info{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
 .progress-text{font-size:12px;color:var(--text-sub)}
 .progress-count{font-size:12px;font-weight:600;color:var(--green)}
-.progress-bar{height:4px;background:#eee;border-radius:2px;overflow:hidden}
+.progress-bar{height:4px;background:#e4eef9;border-radius:2px;overflow:hidden}
 .progress-fill{height:100%;background:linear-gradient(90deg,var(--green-mid),var(--green));border-radius:2px;transition:width 0.35s ease}
 .container{max-width:600px;margin:0 auto;padding:16px}
 
 .start-wrap{display:flex;flex-direction:column;align-items:center;padding:32px 0 24px;text-align:center}
-.start-icon{width:64px;height:64px;background:var(--green-light);border-radius:20px;display:flex;align-items:center;justify-content:center;font-size:28px;margin-bottom:16px}
+.start-icon{width:64px;height:64px;background:#fff;border:1px solid #d3e3f5;border-radius:20px;display:flex;align-items:center;justify-content:center;font-size:28px;margin-bottom:16px}
 .start-title{font-size:22px;font-weight:800;margin-bottom:6px;letter-spacing:-0.5px}
 .start-sub{font-size:14px;color:var(--text-sub);line-height:1.6;margin-bottom:24px}
 .info-card{background:var(--white);border:1px solid var(--border);border-radius:var(--r);padding:16px 18px;width:100%;margin-bottom:20px;text-align:left}
-.info-row{display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-bottom:1px solid #f0f0f0;font-size:14px}
+.info-row{display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-bottom:1px solid #e9f1fa;font-size:14px}
 .info-row:last-child{border-bottom:none}
 .info-label{color:var(--text-sub)}
 .info-val{font-weight:600}
@@ -52,7 +54,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Pretendard','Segoe UI',sans-s
 .test-select:focus{outline:none;border-color:var(--green-mid)}
 .err-text{font-size:13px;color:var(--red);margin-bottom:8px;display:none;text-align:left;width:100%}
 .btn{width:100%;padding:14px;border:none;border-radius:var(--r-sm);font-size:15px;font-weight:700;cursor:pointer;transition:all 0.15s}
-.btn-primary{background:var(--green);color:white;box-shadow:0 2px 8px rgba(15,110,86,0.2)}
+.btn-primary{background:var(--green);color:white;box-shadow:0 2px 8px rgba(63,127,214,.2)}
 .btn-primary:hover{opacity:0.92}
 .btn-primary:disabled{opacity:0.4;cursor:not-allowed;box-shadow:none}
 
@@ -79,7 +81,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Pretendard','Segoe UI',sans-s
 .q-num.brief{background:var(--purple-light);color:var(--purple)}
 .q-num.short{background:var(--amber-light);color:var(--amber)}
 .q-num.essay{background:var(--blue-light);color:var(--blue)}
-.q-num.group{background:#eceef0;color:#444}
+.q-num.group{background:#e8eef6;color:#444}
 .q-type-badge{font-size:11px;padding:3px 9px;border-radius:20px;background:var(--bg);color:var(--text-sub);font-weight:500}
 .q-unit{font-size:13px;color:var(--text-sub);flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .q-points{font-size:12px;font-weight:600;color:var(--green);background:var(--green-light);padding:3px 9px;border-radius:20px;flex-shrink:0}
@@ -118,7 +120,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Pretendard','Segoe UI',sans-s
 .pass-row{display:flex;justify-content:flex-end;margin-top:6px}
 .pass-btn{padding:6px 12px;border:1.5px solid var(--border);border-radius:20px;background:var(--white);color:var(--text-sub);font-size:12px;font-weight:600;font-family:inherit;cursor:pointer;white-space:nowrap;flex-shrink:0;-webkit-tap-highlight-color:transparent;transition:all 0.12s}
 .pass-btn.on{background:#555;border-color:#555;color:#fff}
-.subj-input.passed,.sub-input.passed,.blank-input.passed{background:#f1f1f1;color:var(--text-hint);border-style:dashed}
+.subj-input.passed,.sub-input.passed,.blank-input.passed{background:#eef3f9;color:var(--text-hint);border-style:dashed}
 .subj-input.need,.sub-input.need,.blank-input.need{border-color:var(--red);background:var(--red-light)}
 .blank-row .pass-btn{padding:6px 9px;font-size:11px}
 .toast{position:fixed;top:64px;left:50%;transform:translateX(-50%);color:white;padding:10px 18px;border-radius:20px;font-size:13px;font-weight:600;z-index:50;box-shadow:0 4px 12px rgba(0,0,0,0.2);max-width:92%;text-align:center;line-height:1.5}
@@ -136,7 +138,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Pretendard','Segoe UI',sans-s
 .done-title{font-size:22px;font-weight:800;margin-bottom:8px;letter-spacing:-0.5px}
 .done-sub{font-size:14px;color:var(--text-sub);line-height:1.7;margin-bottom:28px}
 .done-card{background:var(--white);border:1px solid var(--border);border-radius:var(--r);padding:18px 20px;width:100%;text-align:left}
-.done-row{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid #f0f0f0;font-size:14px}
+.done-row{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid #e9f1fa;font-size:14px}
 .done-row:last-child{border-bottom:none}
 .done-label{color:var(--text-sub)}
 .done-val{font-weight:700}
@@ -144,9 +146,10 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Pretendard','Segoe UI',sans-s
 .spinner{width:18px;height:18px;border:2.5px solid rgba(255,255,255,0.4);border-top-color:white;border-radius:50%;animation:spin 0.7s linear infinite;display:inline-block;vertical-align:-3px;margin-right:6px}
 @keyframes spin{to{transform:rotate(360deg)}}
 .loading-wrap{display:flex;flex-direction:column;align-items:center;padding:60px 16px;gap:12px;color:var(--text-sub);font-size:14px}
-.spinner-lg{width:32px;height:32px;border:3px solid #eee;border-top-color:var(--green);border-radius:50%;animation:spin 0.8s linear infinite}
+.spinner-lg{width:32px;height:32px;border:3px solid #e4eef9;border-top-color:var(--green);border-radius:50%;animation:spin 0.8s linear infinite}
 .hidden{display:none!important}
 .pb-safe{padding-bottom:84px}
+.start-icon svg{width:32px;height:32px;color:var(--green)}
 </style>
 </head>
 <body>
@@ -165,7 +168,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Pretendard','Segoe UI',sans-s
   </div>
   <div class="container">
     <div class="start-wrap">
-      <div class="start-icon">📝</div>
+      <div class="start-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2.800H7A2.500 2.500 0 0 0 4.500 5.300v13.400A2.500 2.500 0 0 0 7 21.200h10a2.500 2.500 0 0 0 2.500-2.500V8.300zM14 2.800v5.500h5.500M8.500 14.500l2.300 2.300 4.700-4.600"/></svg></div>
       <div class="start-title">답안 제출</div>
       <div class="start-sub">회원코드를 입력하면<br>오늘 볼 시험이 자동으로 나와요.</div>
 

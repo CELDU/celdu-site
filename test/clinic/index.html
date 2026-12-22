@@ -5,17 +5,19 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
 <title>CELDU 클리닉</title>
 <style>
+@import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css');
 *{box-sizing:border-box;margin:0;padding:0}
 :root{
-  --green:#0F6E56;--green-light:#E1F5EE;--green-mid:#1D9E75;
-  --amber:#854F0B;--amber-light:#FAEEDA;
-  --blue:#1B5E8C;--blue-light:#E3F0F9;
-  --red:#A32D2D;--red-light:#FCEBEB;
-  --border:#e8e8e8;--bg:#f7f7f5;--white:#fff;
-  --text:#1a1a1a;--text-sub:#6b6b6b;--text-hint:#aaa;
-  --r:14px;--r-sm:9px;--shadow:0 1px 3px rgba(0,0,0,0.08);
+  --green:#2f6fc4;--green-light:#e9f3fe;--green-mid:#6aa3e6;
+  --amber:#8a5a14;--amber-light:#fdf3e0;
+  --blue:#23798f;--blue-light:#e4f4f8;
+  --red:#c03a4a;--red-light:#fdecef;
+  --border:#dbe7f5;--bg:#f5f9fe;--white:#fff;
+  --text:#22344f;--text-sub:#5b6d87;--text-hint:#7d8da3;
+  --r:16px;--r-sm:11px;--shadow:0 4px 16px rgba(84,134,196,.08);
+  --ok:#1f7a5c;--ok-light:#e5f6ef;
 }
-body{font-family:-apple-system,BlinkMacSystemFont,'Pretendard','Segoe UI',sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
+body{font-family:'Pretendard Variable',Pretendard,-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;word-break:keep-all;background:linear-gradient(180deg,#dcebfb 0,#f5f9fe 300px) no-repeat,var(--bg);color:var(--text);min-height:100vh}
 .header{background:var(--white);border-bottom:1px solid var(--border);padding:0 16px;position:sticky;top:0;z-index:20;box-shadow:var(--shadow)}
 .header-inner{max-width:640px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;height:52px}
 .logo{font-size:17px;font-weight:800;color:var(--green);letter-spacing:-0.5px}
@@ -24,7 +26,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Pretendard','Segoe UI',sans-s
 .back-btn{font-size:13px;color:var(--text-sub);background:none;border:none;cursor:pointer;padding:4px}
 
 .search-wrap{display:flex;flex-direction:column;align-items:center;padding:40px 0 24px;text-align:center}
-.search-icon{width:64px;height:64px;background:var(--green-light);border-radius:20px;display:flex;align-items:center;justify-content:center;font-size:28px;margin-bottom:16px}
+.search-icon{width:64px;height:64px;background:#fff;border:1px solid #d3e3f5;border-radius:20px;display:flex;align-items:center;justify-content:center;font-size:28px;margin-bottom:16px}
 .search-title{font-size:22px;font-weight:800;margin-bottom:6px}
 .search-sub{font-size:14px;color:var(--text-sub);line-height:1.6;margin-bottom:24px}
 .field-label{font-size:13px;color:var(--text-sub);margin-bottom:7px;display:block;font-weight:500;text-align:left;width:100%}
@@ -53,16 +55,16 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Pretendard','Segoe UI',sans-s
 .test-score.low{color:var(--red)}
 .test-score small{font-size:12px;color:var(--text-sub);font-weight:600;margin-left:2px}
 .chip{display:inline-block;font-size:12px;font-weight:600;padding:4px 10px;border-radius:20px}
-.chip.ok{background:var(--green-light);color:var(--green)}
+.chip.ok{background:var(--ok-light);color:var(--ok)}
 .chip.warn{background:var(--amber-light);color:var(--amber)}
 .chip.red{background:var(--red-light);color:var(--red)}
-.chip.gray{background:#f0f0f0;color:var(--text-sub)}
+.chip.gray{background:#e9f1fa;color:var(--text-sub)}
 .chip.blue{background:var(--blue-light);color:var(--blue)}
 .test-meta{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 
 /* 문제 풀이 */
 .progress{display:flex;justify-content:space-between;font-size:13px;color:var(--text-sub);margin-bottom:8px}
-.progress-track{height:6px;background:#eee;border-radius:3px;overflow:hidden;margin-bottom:14px}
+.progress-track{height:6px;background:#e4eef9;border-radius:3px;overflow:hidden;margin-bottom:14px}
 .progress-fill{height:100%;background:var(--green-mid);transition:width 0.2s}
 .q-note{font-size:12px;color:var(--text-sub);background:var(--bg);border-radius:var(--r-sm);padding:8px 12px;margin-bottom:12px;line-height:1.5}
 .q-inst{font-size:13px;font-weight:700;color:var(--green);margin-bottom:10px}
@@ -88,15 +90,15 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Pretendard','Segoe UI',sans-s
 .sum-box{flex:1;background:var(--white);border:1px solid var(--border);border-radius:var(--r);padding:14px;text-align:center}
 .sum-num{font-size:26px;font-weight:800}
 .sum-lbl{font-size:12px;color:var(--text-sub);margin-top:2px}
-.res{border-left:4px solid var(--green-mid)}
+.res{border-left:4px solid #56b592}
 .res.x{border-left-color:var(--red)}
 .res-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
 .res-no{font-size:13px;font-weight:700;color:var(--text-sub)}
 .res-line{font-size:14px;line-height:1.6;margin-top:6px}
 .res-line b{display:inline-block;min-width:52px;color:var(--text-sub);font-weight:600;font-size:12px}
 .res-mine.x{color:var(--red);text-decoration:line-through;text-decoration-color:rgba(163,45,45,0.4)}
-.res-answer{color:var(--green);font-weight:700}
-.res-exp{background:var(--blue-light);color:#123e5c;border-radius:var(--r-sm);padding:10px 12px;font-size:13px;line-height:1.6;margin-top:10px;white-space:pre-line}
+.res-answer{color:var(--ok);font-weight:700}
+.res-exp{background:var(--blue-light);color:#1f4a5a;border-radius:var(--r-sm);padding:10px 12px;font-size:13px;line-height:1.6;margin-top:10px;white-space:pre-line}
 
 /* 수료 */
 .done-wrap{text-align:center;padding:40px 8px 24px}
@@ -105,10 +107,11 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Pretendard','Segoe UI',sans-s
 .done-text{font-size:15px;color:var(--text-sub);line-height:1.7}
 
 .muted{text-align:center;color:var(--text-hint);font-size:14px;padding:30px 16px}
-.spinner-lg{width:32px;height:32px;border:3px solid #eee;border-top-color:var(--green);border-radius:50%;animation:spin 0.8s linear infinite;margin:60px auto}
+.spinner-lg{width:32px;height:32px;border:3px solid #e4eef9;border-top-color:var(--green);border-radius:50%;animation:spin 0.8s linear infinite;margin:60px auto}
 @keyframes spin{to{transform:rotate(360deg)}}
 .spinner{width:16px;height:16px;border:2.5px solid rgba(255,255,255,0.4);border-top-color:white;border-radius:50%;animation:spin 0.7s linear infinite;display:inline-block;vertical-align:-3px;margin-right:6px}
 .hidden{display:none!important}
+.search-icon svg{width:32px;height:32px;color:var(--green)}
 </style>
 </head>
 <body>
@@ -177,7 +180,7 @@ function renderSearch(err){
   hdr();
   app(`
     <div class="search-wrap">
-      <div class="search-icon">✍️</div>
+      <div class="search-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1-4.500L16.500 4a2.100 2.100 0 0 1 3 0l.5.500a2.100 2.100 0 0 1 0 3L8.500 19zM14.500 6l3.500 3.500M13 20.500h7.500"/></svg></div>
       <div class="search-title">쓰기 클리닉</div>
       <div class="search-sub">회원번호를 입력하면 응시한 시험과<br>클리닉 대상 시험을 확인할 수 있습니다.</div>
       <label class="field-label">회원번호</label>
@@ -384,7 +387,7 @@ function renderResult(res){
   const done = res.status === 'DONE';
   app(`
     <div class="sum">
-      <div class="sum-box"><div class="sum-num" style="color:var(--green)">${res.correctCount}</div><div class="sum-lbl">맞힌 문제</div></div>
+      <div class="sum-box"><div class="sum-num" style="color:var(--ok)">${res.correctCount}</div><div class="sum-lbl">맞힌 문제</div></div>
       <div class="sum-box"><div class="sum-num" style="color:${res.wrongCount?'var(--red)':'var(--text-hint)'}">${res.wrongCount}</div><div class="sum-lbl">다시 풀 문제</div></div>
     </div>
     ${done ? '' : `<div class="card" style="background:var(--amber-light);border-color:#f0d9b0;font-size:14px;line-height:1.6;color:var(--amber)">
