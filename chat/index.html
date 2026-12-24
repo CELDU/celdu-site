@@ -99,7 +99,7 @@ const DEFAULT = "eungye";
 const $ = id => document.getElementById(id);
 const log = $("log"), q = $("q"), send = $("send"), chipsEl = $("chips");
 let key, B, history = [], busy = false;
-const API = "https://script.google.com/macros/s/AKfycbzDOs2aXeV5TDPxNy5C2lXMspyoPtofxZrFlv-DyrU8-ecsxl1CrZwKAVfKKNL8y7i6/exec";
+const API = "https://script.google.com/macros/s/AKfycbw375CMYIKvTm2pbxDpa2KC8wQrj5hEPiYmyksvgpqn-taj86w4Uy7f_IUxq3wHN2iSHw/exec";
 let client = "anon";
 try { client = localStorage.getItem("cb_client") || (Math.random().toString(36).slice(2) + Date.now().toString(36)); localStorage.setItem("cb_client", client); } catch(e) { client = Math.random().toString(36).slice(2); }
 
