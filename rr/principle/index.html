@@ -14,7 +14,6 @@
 (function () {
   var EXEC = 'https://script.google.com/macros/s/AKfycbyh5cNw6C7bcLKq2mBZSu3mOCx-kP4plLY2LOquxipPZxgl27DDrTevg7-Gm3YmWeK3iQ/exec';
   var m = location.hash.match(/^#t=([^&]+)/);
-  if (!m) { location.replace('https://script.google.com/macros/s/AKfycbyyNmUkHs98DocNQZxRWIAwfhGNX6bUEvu7crzYu4moTYf2SBoEoY1KOsNQvqBGEh7Sgg/exec'); return; } // 전환 중: 홈을 거치지 않은 접속은 기존 앱으로
   if (location.hash) history.replaceState(null, '', location.pathname);
   document.getElementById('app').src = EXEC + (m ? '?t=' + m[1] : '');
 })();
