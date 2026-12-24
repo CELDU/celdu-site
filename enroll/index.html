@@ -5,17 +5,18 @@
 <meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>분원별 신규 테스트 현황</title>
-<meta http-equiv="refresh" content="0; url=https://script.google.com/macros/s/AKfycbzcGxXkHkWJMLwuYe1ZIw0gQi85pxup2y5SGWtAQjzGtIaQylAcq4ueN87WsCjJXFM1aw/exec">
-<style>
-body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;font:14px -apple-system,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;color:#5b6d87;background:#fff;text-align:center;line-height:1.7}
-a{color:#2f6fc4}
-</style>
+<style>html,body{margin:0;height:100%;background:#f5f9fe}iframe{display:block;border:0;width:100%;height:100%}</style>
 </head>
 <body>
-<!-- celdu.net/enroll → 신규 테스트 현황 대시보드(Apps Script 웹앱, 보는 사람 권한으로 실행, 허용된 Gmail 계정만).
-     데이터는 공개 저장소에 두지 않고 Google 시트에만 있음. -->
-<p>신규 테스트 현황 대시보드로 이동 중… <a href="https://script.google.com/macros/s/AKfycbzcGxXkHkWJMLwuYe1ZIw0gQi85pxup2y5SGWtAQjzGtIaQylAcq4ueN87WsCjJXFM1aw/exec">바로 열기</a><br>
-<small>허용된 Gmail 계정으로만 열립니다. 오류가 나면 시크릿 창에서 해당 Gmail 하나로만 로그인해 열어 주세요.</small></p>
-<script>location.replace('https://script.google.com/macros/s/AKfycbzcGxXkHkWJMLwuYe1ZIw0gQi85pxup2y5SGWtAQjzGtIaQylAcq4ueN87WsCjJXFM1aw/exec');</script>
+<iframe id="app" title="분원별 신규 테스트 현황"></iframe>
+<script>
+// CELDU 홈(celdu.net/hub)이 #t=티켓 을 붙여 보내면, 주소창에서 지운 뒤 웹앱에 넘긴다.
+(function () {
+  var EXEC = 'https://script.google.com/macros/s/AKfycbzwUk5gZz0EeZbYSZwsFGMxt8u6npgi_qOXyB3qYOeohOdWx__ot82ao5MwPdFhYyip/exec';
+  var m = location.hash.match(/^#t=([^&]+)/);
+  if (location.hash) history.replaceState(null, '', location.pathname);
+  document.getElementById('app').src = EXEC + (m ? '?t=' + m[1] : '');
+})();
+</script>
 </body>
 </html>
